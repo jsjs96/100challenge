@@ -1,0 +1,27 @@
+name: 스쿼트 예약 알림
+
+on:
+  schedule:
+    # 15분마다 (한국 시각 오전 6시 ~ 밤 11시 59분만). GitHub 사정에 따라 몇 분~15분쯤 늦을 수 있어요.
+    - cron: '*/15 0-14,21-23 * * *'
+  workflow_dispatch: {}   # Actions 탭에서 손으로 바로 실행해 볼 수 있어요
+
+concurrency:
+  group: squat-remind
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 필요한 도구 설치
+        run: npm install --no-save --no-audit --no-fund firebase-admin@12
+      - name: 알림 보내기
+        run: node scripts/remind.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
