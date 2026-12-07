@@ -2,9 +2,10 @@ name: 스쿼트 예약 알림
 
 on:
   schedule:
-    # 15분마다 (한국 시각 오전 6시 ~ 밤 11시 59분만). GitHub 사정에 따라 몇 분~15분쯤 늦을 수 있어요.
+    # 예비용: 15분마다 (한국 시각 오전 6시 ~ 밤 11시 59분만). 실제로는 몇 시간씩 밀리기 일쑤예요.
     - cron: '*/15 0-14,21-23 * * *'
-  workflow_dispatch: {}   # Actions 탭에서 손으로 바로 실행해 볼 수 있어요
+  # 주 실행: 외부 알람(cron-job.org)이 15분마다 GitHub API로 부름 (README 2-1). Actions 탭에서 손으로도 실행 가능
+  workflow_dispatch: {}
 
 concurrency:
   group: squat-remind

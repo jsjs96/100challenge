@@ -71,12 +71,13 @@ async function main() {
         sent++;
       } catch (e) {
         console.log(`  도전자 ${j.n}: 보내기 실패 (${e.code || e.message})`);
-        if (['messaging/registration-token-not-registered', 'messaging/invalid-registration-token', 'messaging/invalid-argument'].includes(e.code)) bad.push(token);
+        if (['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(e.code)) bad.push(token);
       }
     }
-    const upd = { [`p${j.n}LastPush`]: now.ymd };
+    // 한 대에도 못 보냈으면 '오늘 보냄'으로 적지 않음 → 다음 실행 때 다시 시도
+    const upd = sent ? { [`p${j.n}LastPush`]: now.ymd } : {};
     if (bad.length) upd[`p${j.n}Push`] = admin.firestore.FieldValue.arrayRemove(...bad);   // 앱을 지운 폰 정리
-    await ref.set(upd, { merge: true });
+    if (Object.keys(upd).length) await ref.set(upd, { merge: true });
     console.log(`  도전자 ${j.n}: ${sent}대에 보냄, 정리한 토큰 ${bad.length}개`);
   }
 }
