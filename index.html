@@ -756,6 +756,8 @@ function saveSettings(ev) {
   S.p[n] = { name: $(`fP${n}Name`).value.trim().slice(0, 12) || S.p[n].name, avatar: $(`fP${n}Av`).value };
   const newMe = +$('fMe').value;
   const meChanged = newMe !== S.me;
+  // 다른 사람으로 바꾸면 그 사람의 알림 시각을 가져옴 (내 시각을 상대 자리에 덮어쓰지 않게)
+  if (meChanged) { const r = Cloud.doc && Cloud.doc['p' + newMe + 'Remind']; S.remind = typeof r === 'string' ? r : '21:00'; }
   S.me = newMe; S.meChosen = true;
   save(); render(); startServices(meChanged);
   $('settingsSheet').close(); toast('저장했어요');
@@ -879,7 +881,7 @@ const loadScript = u => new Promise((ok, no) => { const e = document.createEleme
 const SHARED = ['startDate', 'bets', 'goal'];
 const sharedVal = k => (k === 'startDate' ? S.start : S[k]);
 const Cloud = {
-  ref: null, unsub: null, seen: null, gen: 0, msg: '',
+  ref: null, unsub: null, seen: null, doc: null, gen: 0, msg: '',
   status(st, msg) {
     this.msg = msg || '';
     const b = $('sync'); b.dataset.st = st;
@@ -922,6 +924,7 @@ const Cloud = {
         this.status('on');
         const d = s.exists ? s.data() : {}, me = S.me, o = other();
         let changed = false, needPush = false;
+        this.doc = d;
         this.seen = { startDate: d.startDate, bets: d.bets, goal: d.goal };
         // 상대 것: 그대로 받기
         const before = JSON.stringify(mine(o));
