@@ -1,13 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#FFE3EC"/>
-  <g transform="rotate(-12 256 262)">
-    <circle cx="256" cy="262" r="168" fill="#FFFFFF"/>
-    <circle cx="256" cy="262" r="168" fill="none" stroke="#FF7EA5" stroke-width="24"/>
-    <circle cx="256" cy="262" r="134" fill="none" stroke="#FF7EA5" stroke-width="7"/>
-    <circle cx="190" cy="104" r="5" fill="#FFFFFF"/><circle cx="380" cy="170" r="4" fill="#FFFFFF"/><circle cx="118" cy="330" r="4" fill="#FFFFFF"/><circle cx="330" cy="414" r="5" fill="#FFFFFF"/>
-    <path d="M256 352c-10 0-96-52-96-118 0-34 26-58 58-58 18 0 32 8 38 22 6-14 20-22 38-22 32 0 58 24 58 58 0 66-86 118-96 118z" fill="#FF7EA5"/>
-    <ellipse cx="214" cy="222" rx="18" ry="11" fill="#FFFFFF" opacity=".55" transform="rotate(-30 214 222)"/>
+  <!-- 우리 하늘: 두 사람의 별(분홍·하늘)이 이어져 가운데 큰 별을 함께 켬 -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="18%" r="95%">
+      <stop offset="0" stop-color="#343A7E"/><stop offset=".55" stop-color="#1A1D47"/><stop offset="1" stop-color="#0C0E22"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF4D6" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#FFF4D6" opacity=".55">
+    <circle cx="92" cy="116" r="3"/><circle cx="410" cy="96" r="2.5"/><circle cx="436" cy="232" r="2"/><circle cx="74" cy="262" r="2"/>
+    <circle cx="120" cy="430" r="2.5"/><circle cx="404" cy="440" r="3"/><circle cx="182" cy="92" r="2"/><circle cx="330" cy="120" r="2"/>
   </g>
-  <path d="M420 92l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#FFC94D"/>
-  <path d="M92 400l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#4FB2FF"/>
+  <g fill="none" stroke="#E8C98A" stroke-width="9" stroke-linecap="round" opacity=".85">
+    <path d="M148 360 L196 262 L256 196"/>
+    <path d="M364 360 L316 262 L256 196"/>
+    <path d="M148 360 L256 392 L364 360" stroke-dasharray="2 18" stroke-width="7"/>
+  </g>
+  <circle cx="256" cy="196" r="118" fill="url(#glow)"/>
+  <path d="M256 112 C262 170 274 184 336 196 C274 208 262 222 256 280 C250 222 238 208 176 196 C238 184 250 170 256 112 Z" fill="#FFF4D6"/>
+  <circle cx="196" cy="262" r="9" fill="#FFF4D6"/>
+  <circle cx="316" cy="262" r="9" fill="#FFF4D6"/>
+  <circle cx="256" cy="392" r="6" fill="#FFF4D6" opacity=".7"/>
+  <circle cx="148" cy="360" r="36" fill="#FF8FA3" opacity=".22"/>
+  <circle cx="148" cy="360" r="22" fill="#FF8FA3"/>
+  <circle cx="364" cy="360" r="36" fill="#8FD3FF" opacity=".22"/>
+  <circle cx="364" cy="360" r="22" fill="#8FD3FF"/>
 </svg>

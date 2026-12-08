@@ -1,4 +1,4 @@
-const CACHE = 'sky-v1';
+const CACHE = 'sky-v2';
 const SHELL = ['./', 'index.html', 'sky.js', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 // 화면을 그리는 데 꼭 필요한 외부 파일(글꼴·폭죽·Firebase 라이브러리)도 저장해둠 → 오프라인에서도 화면이 깨지지 않음
 // 동기화(firestore.googleapis.com)와 알림(ntfy.sh)은 저장하지 않음
