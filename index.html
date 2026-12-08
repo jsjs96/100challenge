@@ -3,372 +3,359 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>말랑말랑 스쿼트 100일 💕</title>
+<title>우리 하늘 · 스쿼트</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#FFF1F6">
+<meta name="theme-color" content="#10122B">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="스쿼트100">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="우리 하늘">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+<script src="sky.js"></script>
 <style>
-/* ───────────── 말랑말랑 스티커 디자인 ─────────────
-   두 사람이 한 칸을 대각선으로 반씩 채운다 → 칸이 꽉 차면 하트
-   p1 = 딸기 분홍, p2 = 소다 하늘, 휴식 쿠폰 = 같은 색 물방울 무늬
-   굵은 자두색 테두리 + 살짝 밀린 그림자 = 다이어리 스티커 느낌 */
+/* ───────────── 우리 하늘 ─────────────
+   밤하늘 남색 위에 크림색 별, 완성한 별자리는 금색 선화.
+   두 사람은 각자 고른 색 (--pc). 제목은 고운바탕, 본문은 Noto Sans KR */
 :root {
-  --paper: #FFF1F6;
-  --dot: #FFD9E6;
-  --surface: #FFFFFF;
-  --ink: #4F3F5E;
-  --muted: #8F7C9E;
-  --line: #F2D6E2;
-  --p1: #FF7EA5;
-  --p1s: #FFE3EC;
-  --p2: #4FB2FF;
-  --p2s: #DDF0FF;
-  --on-p1: #FFFFFF;
-  --on-p2: #FFFFFF;
-  --gold: #FFC94D;
-  --danger: #E5486B;
-  --display: "Jua", "Gowun Dodum", system-ui, sans-serif;
-  --body: "Gowun Dodum", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
-  --stroke: 2.5px solid var(--ink);
-  --pop: 3px 4px 0 var(--ink);
+  --bg1: #262A5C; --bg2: #10122B; --sheet: #1A1C40;
+  --ink: #F4F1FF; --muted: #A9AACF; --muted2: #8B8DB5;
+  --star: #FFF4D6; --gold: #E8C98A; --danger: #FF9A9A;
+  --card: rgba(255, 255, 255, .055); --card2: rgba(255, 255, 255, .09); --line: rgba(255, 255, 255, .12);
+  --display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg2); }
 body {
-  margin: 0; color: var(--ink);
-  background: var(--paper) radial-gradient(var(--dot) 2px, transparent 2.5px) 0 0 / 22px 22px;
-  font: 400 16px/1.6 var(--body); word-break: keep-all; overflow-wrap: break-word;
-  padding: env(safe-area-inset-top) 0 calc(48px + env(safe-area-inset-bottom));
+  margin: 0; min-height: 100dvh; color: var(--ink);
+  background: radial-gradient(130% 70% at 50% 0%, var(--bg1), var(--bg2) 72%) fixed;
+  font: 400 15px/1.6 var(--body); word-break: keep-all; overflow-wrap: break-word;
+  padding: env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));
+}
+body::before {   /* 잔별 */
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .55; z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 78% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 64% 32%, #FFF4D6 50%, transparent 51%), radial-gradient(1px 1px at 30% 54%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 61%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 8% 82%, #FFF4D6 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 88%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 40% 6%, #fff 50%, transparent 51%);
 }
 button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px dashed var(--p2); outline-offset: 3px; border-radius: 10px; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
 b, strong { font-weight: 700; }
 
-.wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
-@media (min-width: 960px) {
-  .wrap { max-width: 1060px; display: grid; grid-template-columns: 450px 1fr; column-gap: 40px; align-items: start; }
-  .col-left { position: sticky; top: 20px; }
-}
-
-/* 스티커 판 공통 */
-.panel { background: var(--surface); border: var(--stroke); border-radius: 28px; box-shadow: var(--pop); padding: 20px 18px; margin-bottom: 18px; }
+.wrap { max-width: 480px; margin: 0 auto; padding: 0 18px; }
 
 /* ── 상단 ── */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 2px 12px; }
-.brand { font: 400 21px/1.1 var(--display); margin: 0; display: flex; align-items: center; gap: 8px; }
-.brand img { width: 40px; height: 40px; border-radius: 13px; border: 2px solid var(--ink); transform: rotate(-8deg); }
-.top-right { display: flex; align-items: center; gap: 6px; }
-.sync { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 5px 11px; }
-.sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.sync[data-st="on"]::before { background: #3CCB8A; }
-.sync[data-st="wait"]::before { background: var(--gold); }
+.top { display: flex; align-items: center; gap: 10px; padding: 14px 0 6px; }
+.top h1 { margin: 0; font: 700 17px/1.2 var(--display); letter-spacing: .02em; flex: 1; }
+.top h1 span { color: var(--gold); margin-right: 6px; }
+.sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); padding: 6px 8px; border-radius: 999px; min-height: 32px; }
+.sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted2); }
+.sync[data-st="on"]::before { background: #8FE8C4; }
+.sync[data-st="wait"]::before, .sync[data-st="pending"]::before { background: #FFD98F; }
 .sync[data-st="err"]::before { background: var(--danger); }
-.icon-btn { width: 44px; height: 44px; border-radius: 15px; border: var(--stroke); background: var(--surface); display: grid; place-items: center; box-shadow: 2px 3px 0 var(--ink); }
-.icon-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.sync[data-st="pending"], .sync[data-st="err"], .sync[data-st="wait"] { background: var(--card); }
+.icon-btn { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--ink); }
+.icon-btn:active { background: var(--card); }
 .icon-btn svg { width: 22px; height: 22px; }
 
+/* ── 탭 ── */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: grid; grid-template-columns: repeat(3, 1fr); max-width: 480px; margin: 0 auto;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(16, 18, 43, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+.tabbar button { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11.5px; color: var(--muted2); border-radius: 12px; min-height: 52px; }
+.tabbar button svg { width: 24px; height: 24px; }
+.tabbar button[aria-current="page"] { color: var(--ink); }
+.tabbar button[aria-current="page"] svg { color: var(--gold); }
+
+/* ── 공통 ── */
+.kicker { margin: 0; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+.h-title { margin: 2px 0 0; font: 700 34px/1.2 var(--display); }
+.h-sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.h-sub b { color: var(--star); font-weight: 500; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; }
+.sec { margin-top: 26px; }
+.sec h2 { margin: 0 0 12px; font: 700 19px/1.3 var(--display); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sec h2 small { font: 400 13px var(--body); color: var(--muted); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 52px; padding: 0 18px; border-radius: 16px; font-weight: 500; font-size: 16px;
+  background: var(--pc, var(--star)); color: var(--bg2);
+}
+.btn:active { transform: scale(.98); }
+.btn.line { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.soft { background: var(--card2); color: var(--ink); }
+.btn.danger { background: transparent; color: var(--danger); border: 1px solid rgba(255, 154, 154, .35); }
+.btn.wide { width: 100%; }
+.btn.sm { min-height: 42px; font-size: 14px; padding: 0 14px; border-radius: 13px; }
+.btn small { font-size: 12px; font-weight: 400; opacity: .75; }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+.link { color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 6px; min-height: 44px; }
+.hint { font-size: 13px; color: var(--muted2); margin: 10px 0 0; }
+
+/* 캐릭터 */
+.av { --s: 44px; width: var(--s); height: var(--s); border-radius: 50%; display: inline-grid; place-items: center; flex: none; border: 1.5px dashed var(--pc); color: var(--pc); }
+.av.on { background: var(--pc); border-style: solid; color: var(--bg2); }
+.av svg { width: 72%; height: 72%; }
+
 /* ── 오늘 ── */
-.today { text-align: center; padding-top: 22px; }
-.day-kicker { margin: 0; font-size: 15px; color: var(--muted); }
-.day-title { font: 400 clamp(46px, 13vw, 60px)/1.05 var(--display); margin: 2px 0 4px; color: var(--ink); }
-.day-title em { font-style: normal; color: var(--p1); }
-.day-sub { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
-.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.slot { position: relative; background: var(--cs); border: 0; border-radius: 26px; padding: 16px 8px 12px; display: grid; justify-items: center; gap: 2px; text-align: center; color: var(--ink); }
-button.slot { cursor: pointer; }
-button.slot:active .ring { transform: scale(.94); }
-.ring { position: relative; width: min(116px, 30vw); aspect-ratio: 1; border-radius: 50%; border: 3px dashed color-mix(in srgb, var(--c) 55%, #fff); background: #fff; display: grid; place-items: center; transition: transform .1s; }
-.ring .ghost-av { font-size: 44px; opacity: .28; filter: grayscale(.5); }
-.ring .tap { position: absolute; bottom: 12%; font: 400 15px var(--display); color: var(--c); }
-.slot .nm { font: 400 18px/1.3 var(--display); margin-top: 8px; }
-.slot .st { font-size: 13px; color: var(--muted); }
-.slot .st b { color: var(--ink); }
-.and { position: absolute; left: 50%; top: 50%; translate: -50% -60%; z-index: 2; font-size: 22px; }
+.today-head { text-align: center; padding-top: 8px; }
+.sky-box { position: relative; width: min(100%, 340px); margin: 8px auto 0; aspect-ratio: 1; }
+.sky-box svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.zbar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 10px auto 0; max-width: 340px; padding: 6px 0; }
+.zbar i { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; position: relative; }
+.zbar i b { position: absolute; inset: 0 auto 0 0; background: var(--gold); border-radius: 4px; }
+.zbar i.cur { outline: 1px solid rgba(232, 201, 138, .5); outline-offset: 2px; }
+.status { text-align: center; margin: 14px 0 0; min-height: 48px; }
+.status p { margin: 0; font: 700 17px/1.4 var(--display); }
+.status small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.person { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.person.on { border-color: color-mix(in srgb, var(--pc) 45%, transparent); background: color-mix(in srgb, var(--pc) 10%, transparent); }
+.person .nm { font-weight: 500; font-size: 15px; line-height: 1.3; }
+.person .st { font-size: 12.5px; color: var(--muted); }
+.person.on .st { color: var(--pc); }
+.actions { margin-top: 14px; display: grid; gap: 4px; justify-items: center; }
+.actions .btn.wide { min-height: 58px; font-size: 17px; }
+.done-btn.is-done { background: transparent; color: var(--ink); border: 1px solid color-mix(in srgb, var(--pc) 55%, transparent); flex-direction: column; gap: 0; }
 
-.main-btn {
-  width: 100%; margin-top: 20px; min-height: 60px; border: var(--stroke); border-radius: 22px;
-  background: var(--c); color: var(--on); font: 400 20px/1.2 var(--display);
-  box-shadow: var(--pop); transition: transform .08s, box-shadow .08s;
-}
-.main-btn:active { transform: translate(3px, 4px); box-shadow: 0 0 0 var(--ink); }
-.main-btn.is-done { background: var(--cs); color: var(--ink); font-size: 17px; }
-.main-btn small { display: block; font: 400 13px var(--body); color: var(--muted); margin-top: 2px; }
-.sub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; align-items: center; }
-.sub-actions .lbl { width: 100%; font-size: 14px; color: var(--muted); }
-.chip {
-  min-height: 42px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line);
-  background: var(--surface); font-size: 14px;
-}
-.chip:active { transform: scale(.94); }
-.chip[aria-pressed="true"] { border-color: var(--ink); background: var(--gold); box-shadow: 2px 2px 0 var(--ink); }
-.chip.emoji { width: 50px; padding: 0; font-size: 22px; }
-.received { margin: 14px auto 0; font-size: 14px; color: var(--ink); background: var(--p2s); border-radius: 16px; padding: 8px 14px; display: inline-block; position: relative; }
-.received span { font-size: 20px; vertical-align: -3px; }
+/* 별 그림 (SVG) */
+.st-dim { fill: var(--star); opacity: .3; }
+.st-lit { fill: var(--star); }
+.st-halo { fill: var(--star); opacity: .16; }
+.ln-lit { stroke: var(--star); stroke-opacity: .7; stroke-width: .6; }
+.ln-dim { stroke: var(--star); stroke-opacity: .18; stroke-width: .5; stroke-dasharray: 1.4 1.8; }
+.art { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; }
+.focus-ring { fill: none; stroke: var(--star); stroke-width: .6; stroke-dasharray: 1.2 1.2; transform-box: fill-box; transform-origin: center; animation: breathe 2.6s ease-in-out infinite; }
+.focus-one { fill: var(--pc); transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+.focus-one-halo { fill: var(--pc); opacity: .28; transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+.focus-both { fill: none; stroke: var(--star); stroke-width: .5; transform-box: fill-box; transform-origin: center; animation: sparkle 2.4s ease-out infinite; }
+@keyframes breathe { 50% { opacity: .35; transform: scale(.82); } }
+@keyframes twinkle { 50% { opacity: .45; transform: scale(.78); } }
+@keyframes sparkle { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.8); } }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s .3s ease-in-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.pop-in { animation: popIn .6s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes popIn { from { transform: scale(0); opacity: 0; } }
 
-/* ── 도장 (보드·오늘 공통) ──
-   매일 각자 자기 색 도장을 꾹. 살짝 기울어지고 테두리가 두 줄인 진짜 도장 느낌 */
-.tile { position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--surface); border: 2px solid var(--line); }
-.stamp {
-  position: absolute; width: 64%; aspect-ratio: 1; border-radius: 50%;
-  display: grid; place-content: center; justify-items: center; color: var(--c);
-  border: 2px solid currentColor; background: color-mix(in srgb, var(--c) 17%, #fff);
-  box-shadow: inset 0 0 0 1.5px #fff, inset 0 0 0 3px currentColor;
-  transform: rotate(var(--rot, 0deg)); opacity: .96;
-}
-.stamp > span { font-size: 15px; line-height: 1; }
-.stamp em { font: 400 12px/1.1 var(--display); font-style: normal; margin-top: 4px; letter-spacing: -.02em; }
-.stamp.s1 { --c: var(--p1); left: 3%; top: 3%; }
-.stamp.s2 { --c: var(--p2); right: 3%; bottom: 3%; }
-.stamp.rest { border-style: dashed; background: #fff; box-shadow: none; }
-.stamp.press { animation: press .5s cubic-bezier(.2, 1.4, .4, 1) both; }
-@keyframes press {
-  0% { transform: scale(2.3) rotate(calc(var(--rot) - 30deg)); opacity: 0; }
-  55% { transform: scale(.85) rotate(var(--rot)); opacity: 1; }
-  100% { transform: scale(1) rotate(var(--rot)); }
-}
-.ring .stamp { inset: -3px; width: auto; border-width: 4px; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 7px currentColor; }
-.ring .stamp > span { font-size: 46px; }
-
-/* ── 숫자 ── */
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-.stat { background: var(--cs); border: var(--stroke); border-radius: 24px; padding: 14px; box-shadow: var(--pop); }
-.stat h3 { margin: 0 0 4px; font: 400 17px/1.3 var(--display); }
-.stat .big { font: 400 36px/1.1 var(--display); color: var(--ink); }
-.stat .big small { font: 400 15px var(--display); margin-left: 2px; }
-.stat p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
-.stat .shield { color: var(--ink); font-weight: 700; }
-.meter { height: 12px; border-radius: 999px; background: var(--surface); border: 2px solid var(--ink); margin: 8px 0 6px; overflow: hidden; }
-.meter span { display: block; height: 100%; background: var(--c); border-radius: 999px; }
-
-/* ── 도장판 ── */
-.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.sec-head h2 { margin: 0; font: 400 23px/1.2 var(--display); }
-.sec-head p { margin: 0; white-space: nowrap; font-size: 13px; color: var(--ink); background: var(--p1s); padding: 3px 10px; border-radius: 999px; }
-.board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-@media (min-width: 960px) { .board { grid-template-columns: repeat(10, 1fr); } }
-.board .tile { padding: 0; container-type: inline-size; }
-.board .stamp > span { font-size: clamp(10px, 32cqi, 22px); }
-.board .tile.both { background: #FFF5D6; border-color: #FFD978; }
-.board .tile.future { background: transparent; border-style: dashed; }
-.board .tile.is-today { border: var(--stroke); box-shadow: 2px 2px 0 var(--ink); }
-.board .num { position: absolute; left: 4px; bottom: 1px; font-size: 10px; line-height: 1.4; color: var(--muted); }
-.board .num.c { inset: 0; display: grid; place-items: center; font-size: 12px; }
-.board .rx { position: absolute; right: 1px; top: 0; font-size: clamp(9px, 24cqi, 14px); line-height: 1; }
-.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+/* ── 우리 하늘 ── */
+.zgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.ztile { position: relative; display: grid; justify-items: center; gap: 2px; padding: 10px 6px 10px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.ztile svg { width: 100%; aspect-ratio: 1; display: block; }
+.ztile .zn { font: 700 14px/1.3 var(--display); }
+.ztile .zs { font-size: 11.5px; color: var(--muted2); }
+.ztile.done { border-color: rgba(232, 201, 138, .35); background: rgba(232, 201, 138, .06); }
+.ztile.done .zs { color: var(--gold); }
+.ztile.cur { border-color: rgba(255, 244, 214, .45); }
+.ztile.cur .zs { color: var(--star); }
+.ztile.future svg { opacity: .55; }
+.bday { position: absolute; top: 6px; right: 6px; display: flex; gap: 3px; }
+.bday i { width: 9px; height: 9px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 6px var(--pc); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin: 14px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 6px; }
-.legend .tile { width: 30px; border-radius: 8px; border-width: 1.5px; container-type: inline-size; }
-.legend .stamp > span { font-size: 9px; }
-.legend .tile.both { background: #FFF5D6; border-color: #FFD978; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--pc); }
 
-/* ── 내기 ── */
-.bets { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.bet { display: grid; grid-template-columns: auto 1fr auto auto; gap: 6px; align-items: center; background: var(--paper); border-radius: 18px; padding: 6px 6px 6px 10px; border: 2px solid transparent; }
-.bet.reached { background: #FFF4D1; border-color: var(--gold); }
-.bet .ms { display: flex; align-items: center; gap: 2px; font-family: var(--display); font-size: 15px; white-space: nowrap; background: var(--surface); border-radius: 12px; padding: 2px 8px; }
-.bet .ms input { width: 2.6em; border: 0; background: none; text-align: center; font-family: var(--display); font-size: 16px; padding: 4px 0; }
-.bet .rw { border: 0; background: none; padding: 8px 4px; min-width: 0; border-radius: 8px; }
-.bet .rw:hover, .bet .rw:focus { background: var(--surface); }
-.bet .got { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); white-space: nowrap; padding: 6px; }
-.bet .got input { width: 18px; height: 18px; accent-color: var(--p1); }
-.bet .del { width: 34px; height: 34px; border: 0; background: none; color: var(--muted); border-radius: 50%; font-size: 16px; }
-.add-bet { margin-top: 10px; width: 100%; min-height: 46px; border: 2px dashed var(--p1); border-radius: 18px; background: none; color: var(--p1); font: 400 16px var(--display); }
-
-.foot { display: flex; gap: 10px; padding: 2px 0 0; }
-.ghost { flex: 1; min-height: 54px; border-radius: 20px; border: var(--stroke); background: var(--p2s); font: 400 18px var(--display); box-shadow: var(--pop); }
-.ghost:active { transform: translate(3px, 4px); box-shadow: none; }
+/* ── 기록 ── */
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.week .wd { font-size: 11.5px; color: var(--muted2); }
+.week .dn { font-size: 13px; margin-top: 2px; }
+.week .mk { height: 30px; display: grid; place-items: center; }
+.week .today .dn { color: var(--star); font-weight: 700; }
+.dots { display: flex; gap: 3px; justify-content: center; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); }
+.dots i.rest { background: transparent; border: 1.5px solid var(--pc); }
+.dots i.none { background: rgba(255, 255, 255, .12); }
+.starmark { width: 20px; height: 20px; color: var(--star); filter: drop-shadow(0 0 4px rgba(255, 244, 214, .7)); }
+.wk-sum { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.wk-sum b { color: var(--ink); font-weight: 500; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { padding: 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+.stat .who { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.stat .who b { font-weight: 500; }
+.stat .who small { display: block; font-size: 11.5px; color: var(--muted2); }
+.stat .big { font: 700 28px/1.1 var(--display); color: var(--pc); }
+.stat .big small { font: 400 13px var(--body); color: var(--muted); margin-left: 2px; }
+.stat p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.dcell { aspect-ratio: 1; border-radius: 11px; background: var(--card); border: 1px solid transparent; display: grid; place-items: center; align-content: center; gap: 1px; font-size: 11px; color: var(--muted2); }
+.dcell.lit { background: rgba(255, 244, 214, .08); border-color: rgba(255, 244, 214, .2); color: var(--star); }
+.dcell.is-today { border-color: var(--star); }
+.dcell .starmark { width: 14px; height: 14px; }
+.dcell .dots i { width: 6px; height: 6px; }
+.gifts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gift { display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 8px; align-items: center; padding: 10px 8px 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.gift.reached { border-color: rgba(232, 201, 138, .45); background: rgba(232, 201, 138, .07); }
+.gift .ms { display: flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.gift .ms input { width: 3em; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: center; font-size: 15px; padding: 4px 0; color: var(--star); }
+.gift .rw { border: 0; background: none; padding: 8px 4px; min-width: 0; border-radius: 8px; font-size: 15px; }
+.gift .rw:focus { background: var(--card2); outline: none; }
+.gift .got { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--muted); white-space: nowrap; padding: 6px 2px; }
+.gift .got input { width: 18px; height: 18px; accent-color: var(--gold); }
+.gift .del { width: 36px; height: 36px; color: var(--muted2); border-radius: 50%; font-size: 15px; }
+.gift .where { grid-column: 1 / -1; font-size: 12px; color: var(--muted2); margin-top: -2px; }
+.gift.reached .where { color: var(--gold); }
+.add-gift { margin-top: 10px; width: 100%; min-height: 48px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
 
 /* ── 아래에서 올라오는 창 ── */
 dialog.sheet {
-  border: var(--stroke); border-bottom: 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); width: 100%; max-width: 520px;
-  margin: auto auto 0; border-radius: 30px 30px 0 0; background: var(--surface); color: var(--ink);
-  max-height: 90dvh; overflow-y: auto;
+  border: 1px solid var(--line); border-bottom: 0; padding: 20px 20px calc(22px + env(safe-area-inset-bottom)); width: 100%; max-width: 480px;
+  margin: auto auto 0; border-radius: 26px 26px 0 0; background: var(--sheet); color: var(--ink);
+  max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
 }
-dialog.sheet[open] { animation: up .32s cubic-bezier(.2, 1.3, .4, 1); }
-@keyframes up { from { transform: translateY(60px); opacity: 0; } }
-dialog::backdrop { background: rgba(79, 63, 94, .4); }
-@media (min-width: 700px) { dialog.sheet { margin: auto; border-radius: 30px; border-bottom: var(--stroke); box-shadow: var(--pop); } }
-.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-.sheet-head h2 { margin: 0; font: 400 30px/1.15 var(--display); }
+dialog.sheet[open] { animation: up .32s cubic-bezier(.2, 1, .4, 1); }
+dialog.full { max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0 auto; border: 0; background: radial-gradient(130% 70% at 50% 0%, var(--bg1), var(--bg2) 72%); padding-top: calc(20px + env(safe-area-inset-top)); }
+@keyframes up { from { transform: translateY(50px); opacity: 0; } }
+dialog::backdrop { background: rgba(5, 6, 20, .66); }
+@media (min-width: 700px) { dialog.sheet:not(.full) { margin: auto; border-radius: 26px; border-bottom: 1px solid var(--line); } }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.sheet-head h2 { margin: 0; font: 700 24px/1.25 var(--display); }
 .sheet-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-.close { width: 42px; height: 42px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); font-size: 18px; flex: none; }
-.person { padding: 14px; border-radius: 22px; background: var(--cs); margin-bottom: 10px; }
-.person h3 { margin: 0 0 2px; font: 400 18px/1.3 var(--display); }
-.person .st { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.close { width: 44px; height: 44px; border-radius: 14px; background: var(--card); font-size: 16px; flex: none; color: var(--muted); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn {
-  min-height: 46px; padding: 0 16px; border-radius: 16px; border: var(--stroke); font: 400 16px var(--display);
-  background: var(--c, var(--ink)); color: var(--on, #fff); box-shadow: 2px 3px 0 var(--ink);
-}
-.btn:active { transform: translate(2px, 3px); box-shadow: none; }
-.btn.line { background: var(--surface); color: var(--ink); }
-.btn.danger { background: var(--surface); color: var(--danger); border-color: var(--danger); box-shadow: 2px 3px 0 var(--danger); }
-.btn.wide { width: 100%; }
-.hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.row > .btn { flex: 1; }
 
 /* 설정 */
-.field { display: grid; gap: 6px; margin-bottom: 14px; font: 400 15px var(--display); }
-.field input, .field select { font: 400 15px var(--body); min-height: 46px; padding: 0 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); }
-.field input:focus, .field select:focus { border-color: var(--p1); outline: none; }
-.field input:disabled, .field select:disabled { background: var(--paper); color: var(--muted); }
-.pair { display: grid; grid-template-columns: 1fr 120px; gap: 8px; }
-.pair > *, .pair select, .pair input { min-width: 0; width: 100%; }
-.group { padding: 16px 0 4px; border-top: 2px dashed var(--line); margin-top: 10px; }
-.group h3 { margin: 0 0 12px; font: 400 18px var(--display); }
-.topic { font-size: 12px; color: var(--muted); word-break: break-all; margin: 4px 0 12px; }
+.group { margin-top: 22px; }
+.group h3 { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .04em; }
+.list { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.item { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 8px 14px; border-bottom: 1px solid var(--line); width: 100%; text-align: left; font-size: 15px; }
+.item:last-child { border-bottom: 0; }
+.item small { display: block; color: var(--muted2); font-size: 12.5px; }
+.item input[type="time"], .item input[type="date"], .item input[type="number"] { background: var(--card2); border: 0; border-radius: 10px; padding: 8px 10px; min-height: 40px; color: var(--ink); }
+.item input[type="number"] { width: 90px; text-align: right; }
+.item.danger { color: var(--danger); }
+.item .chev { color: var(--muted2); }
+.switch { appearance: none; -webkit-appearance: none; width: 48px; height: 30px; border-radius: 30px; background: rgba(255, 255, 255, .18); position: relative; flex: none; cursor: pointer; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch:checked { background: #8FE8C4; }
+.switch:checked::after { transform: translateX(18px); }
+.me-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 20px; background: color-mix(in srgb, var(--pc) 10%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 35%, transparent); }
+.me-card .nm { font: 700 19px/1.3 var(--display); }
+.me-card .sg { font-size: 13px; color: var(--muted); }
+.me-card .btn { margin-left: auto; }
+.partner-line { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 14px; border-radius: 16px; background: var(--card); font-size: 14px; color: var(--muted); }
 
-/* 누구 폰? */
-.who-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
-.who-pick button { min-height: 130px; border-radius: 26px; border: var(--stroke); background: var(--cs); color: var(--ink); font: 400 22px/1.3 var(--display); box-shadow: var(--pop); }
-.who-pick button:active { transform: translate(3px, 4px); box-shadow: none; }
-.who-pick span { display: block; font-size: 44px; }
+/* 프로필(생일) */
+.waiting { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--card); font-size: 14px; }
+.waiting .link { margin-left: auto; font-size: 13px; }
+.ask { margin: 26px 0 6px; font: 700 26px/1.35 var(--display); }
+.bd { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.bd select, .field input { width: 100%; min-height: 52px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; }
+.bd select:focus, .field input:focus { border-color: var(--gold); outline: none; }
+.result { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); min-height: 88px; }
+.result .t { font-size: 12.5px; color: var(--muted); }
+.result .n { font: 700 21px/1.3 var(--display); }
+.result .r { font-size: 12.5px; color: var(--muted2); }
+.field { display: grid; gap: 6px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+.colors { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 8px; }
+.colors button { aspect-ratio: 1; border-radius: 50%; background: var(--c); position: relative; min-width: 32px; }
+.colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--c); }
+.colors button[disabled] { opacity: .25; cursor: not-allowed; }
+.colors button[disabled]::after { content: ""; position: absolute; left: 15%; right: 15%; top: 50%; height: 2px; background: var(--bg2); transform: rotate(-45deg); }
+.note { font-size: 12.5px; color: var(--muted2); margin: 14px 0 0; text-align: center; }
+.pick { display: grid; gap: 10px; margin-top: 14px; }
+.pick button { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); text-align: left; font-size: 16px; min-height: 68px; }
 
-/* 공유 */
-.share-img { width: 100%; height: auto; border-radius: 20px; display: block; background: var(--paper); margin-bottom: 14px; border: 2px solid var(--line); }
+/* 이야기·완성 */
+.story-art { width: min(100%, 260px); margin: 0 auto; display: block; aspect-ratio: 1; overflow: visible; }
+.story-title { text-align: center; margin: 6px 0 0; font: 700 30px/1.25 var(--display); }
+.story-range { text-align: center; margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.story-body { margin: 18px 0 0; font: 400 16px/1.85 var(--display); color: #E6E3F7; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.facts div { padding: 10px; border-radius: 14px; background: var(--card); text-align: center; }
+.facts small { display: block; font-size: 11.5px; color: var(--muted2); }
+.facts b { font-weight: 500; font-size: 13.5px; }
+.done-kicker { text-align: center; color: var(--gold); letter-spacing: .3em; font-size: 12px; margin: 10px 0 0; }
+.gift-got { margin: 16px 0 0; padding: 14px; border-radius: 16px; background: rgba(232, 201, 138, .08); border: 1px solid rgba(232, 201, 138, .3); font-size: 14px; }
+.gift-got b { color: var(--gold); font-weight: 500; }
+.card-img { width: min(100%, 300px); height: auto; display: block; margin: 0 auto 16px; border-radius: 18px; border: 1px solid var(--line); }
 
-/* 토스트 */
+/* 사용법 안내 */
+.tour { position: fixed; inset: 0; z-index: 80; }
+.tour-hole { position: fixed; border-radius: 20px; box-shadow: 0 0 0 200vmax rgba(6, 7, 22, .78); transition: all .3s ease; pointer-events: none; outline: 1.5px solid rgba(255, 244, 214, .6); outline-offset: 2px; }
+.tour-tip { position: fixed; left: 18px; right: 18px; max-width: 444px; margin: 0 auto; padding: 16px; border-radius: 18px; background: var(--sheet); border: 1px solid var(--line); transition: top .3s ease; }
+.tour-tip .stp { font-size: 12px; color: var(--gold); letter-spacing: .1em; }
+.tour-tip p { margin: 4px 0 12px; font: 700 18px/1.45 var(--display); }
+.tour-tip .row { justify-content: space-between; align-items: center; }
+
+/* 토스트·유성 */
 .toast {
-  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  background: var(--surface); color: var(--ink); border: var(--stroke); box-shadow: var(--pop);
-  padding: 12px 18px; border-radius: 20px; font-size: 15px;
-  max-width: min(92vw, 420px); text-align: center; z-index: 50; pointer-events: none;
-  animation: toastIn .3s cubic-bezier(.2, 1.5, .4, 1);
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: #2A2D63; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  padding: 12px 18px; border-radius: 16px; font-size: 14.5px;
+  width: max-content; max-width: min(92vw, 420px); text-align: center; z-index: 90; pointer-events: none;
+  animation: toastIn .3s ease;
 }
-@keyframes toastIn { from { transform: translate(-50%, 20px) scale(.9); opacity: 0; } }
-.fly { position: fixed; z-index: 60; font-size: 30px; pointer-events: none; animation: fly 1.1s ease-out forwards; }
-@keyframes fly { from { transform: translateY(0) scale(.5) rotate(-10deg); opacity: 1; } to { transform: translateY(-120px) scale(1.4) rotate(10deg); opacity: 0; } }
+.toast.tip { border-color: rgba(232, 201, 138, .45); }
+@keyframes toastIn { from { transform: translate(-50%, 14px); opacity: 0; } }
+.meteor { position: fixed; z-index: 85; top: 12%; left: 105%; width: 160px; height: 2px; pointer-events: none; background: linear-gradient(90deg, #FFF4D6, transparent); border-radius: 2px; transform: rotate(-25deg); animation: meteor 1.4s ease-in forwards; }
+@keyframes meteor { to { left: -40%; top: 48%; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .draw { stroke-dashoffset: 0; }
 }
 </style>
 </head>
 <body>
 
 <div class="wrap">
-  <div class="col-left">
-    <header class="top">
-      <h1 class="brand"><img src="icon.svg" alt="">말랑말랑 스쿼트</h1>
-      <div class="top-right">
-        <button class="sync" id="sync" data-st="off" type="button">동기화 꺼짐</button>
-        <button class="icon-btn" id="openSettings" type="button" aria-label="설정">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-        </button>
-      </div>
-    </header>
+  <header class="top">
+    <h1><span aria-hidden="true">✦</span><span id="topTitle" style="color:inherit;margin:0">우리 하늘</span></h1>
+    <button class="sync" id="sync" data-st="off" type="button" aria-label="동기화 상태"></button>
+    <button class="icon-btn" id="openSettings" type="button" aria-label="설정">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
 
-    <section class="today panel" id="today" aria-live="polite"></section>
-    <section class="stats" id="stats"></section>
-  </div>
-
-  <div class="col-right">
-    <section class="board-sec panel">
-      <div class="sec-head">
-        <h2>우리의 도장판</h2>
-        <p id="boardSummary"></p>
-      </div>
-      <div class="board" id="board"></div>
-      <ul class="legend" id="legend"></ul>
-    </section>
-
-    <section class="bets-sec panel">
-      <div class="sec-head">
-        <h2>소소한 내기 🎀</h2>
-        <p id="betSummary"></p>
-      </div>
-      <ul class="bets" id="bets"></ul>
-      <button class="add-bet" id="addBet" type="button">내기 추가</button>
-    </section>
-
-    <div class="foot">
-      <button class="ghost" id="openShare" type="button">📸 기록 카드 만들기</button>
-    </div>
-  </div>
+  <main>
+    <section id="tab-today" aria-live="polite"></section>
+    <section id="tab-sky" hidden></section>
+    <section id="tab-record" hidden></section>
+  </main>
 </div>
 
-<!-- 하루 기록 -->
+<nav class="tabbar" aria-label="화면">
+  <button type="button" data-tab="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>오늘</button>
+  <button type="button" data-tab="sky"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.2 5.2 5.6.5-4.3 3.7 1.3 5.5L12 15l-4.8 2.9 1.3-5.5-4.3-3.7 5.6-.5z"/></svg>우리 하늘</button>
+  <button type="button" data-tab="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>기록</button>
+</nav>
+
 <dialog class="sheet" id="daySheet" aria-labelledby="dayTitle"></dialog>
-
-<!-- 설정 -->
-<dialog class="sheet" id="settingsSheet" aria-labelledby="setTitle">
-  <div class="sheet-head">
-    <div><h2 id="setTitle">설정 ⚙️</h2></div>
-    <button class="close" type="button" data-close aria-label="닫기">✕</button>
-  </div>
-  <form id="settingsForm">
-    <label class="field">시작일<input type="date" id="fStart" required></label>
-    <div class="field">
-      <span id="fP1Label">도전자 1</span>
-      <div class="pair">
-        <input id="fP1Name" aria-labelledby="fP1Label" maxlength="12" placeholder="이름">
-        <select id="fP1Av" aria-label="도전자 1 캐릭터"></select>
-      </div>
-    </div>
-    <div class="field">
-      <span id="fP2Label">도전자 2</span>
-      <div class="pair">
-        <input id="fP2Name" aria-labelledby="fP2Label" maxlength="12" placeholder="이름">
-        <select id="fP2Av" aria-label="도전자 2 캐릭터"></select>
-      </div>
-    </div>
-    <div class="pair">
-      <label class="field">하루 목표 (개)<input type="number" id="fGoal" min="1" max="2000" inputmode="numeric"></label>
-      <label class="field">이 폰 주인<select id="fMe"><option value="1">도전자 1</option><option value="2">도전자 2</option></select></label>
-    </div>
-    <button class="btn wide" type="submit">저장</button>
-  </form>
-
-  <div class="group">
-    <h3>알림 🔔</h3>
-    <label class="field">매일 알림 시각<input type="time" id="fRemind"></label>
-    <p class="hint" id="pushState" style="margin:-4px 0 12px"></p>
-    <div class="row">
-      <button class="btn" type="button" id="pushBtn" style="--c:var(--p1);--on:#fff">이 폰에서 알림 받기</button>
-      <button class="btn line" type="button" id="testNotify">알림 미리 보기</button>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3>백업</h3>
-    <div class="row">
-      <button class="btn line" type="button" id="exportBtn">파일로 내보내기</button>
-      <label class="btn line" style="display:inline-grid;place-items:center">파일 불러오기<input type="file" accept=".json,application/json" id="importInput" class="sr"></label>
-    </div>
-  </div>
-
-  <div class="group">
-    <h3>초기화</h3>
-    <p class="hint" style="margin:0 0 12px">내 스탬프, 휴식 쿠폰, 내가 남긴 반응을 지워요. 상대 기록은 그대로예요.</p>
-    <button class="btn danger" type="button" id="resetBtn">내 기록 지우기</button>
-  </div>
-</dialog>
-
-<!-- 공유 카드 -->
-<dialog class="sheet" id="shareSheet" aria-labelledby="shareTitle">
-  <div class="sheet-head">
-    <div><h2 id="shareTitle">기록 카드 📸</h2></div>
-    <button class="close" type="button" data-close aria-label="닫기">✕</button>
-  </div>
-  <canvas id="shareCanvas" class="share-img" width="1080" height="1080" role="img" aria-label="두 사람의 100칸 기록 카드"></canvas>
+<dialog class="sheet" id="settingsSheet" aria-labelledby="setTitle"></dialog>
+<dialog class="sheet full" id="profileSheet" aria-labelledby="profTitle"></dialog>
+<dialog class="sheet" id="storySheet" aria-labelledby="storyTitle"></dialog>
+<dialog class="sheet full" id="doneSheet" aria-labelledby="doneTitle"></dialog>
+<dialog class="sheet" id="cardSheet" aria-labelledby="cardTitle">
+  <div class="sheet-head"><div><h2 id="cardTitle">카드로 저장</h2><p>사진첩에 저장하거나 바로 보낼 수 있어요</p></div><button class="close" type="button" data-close aria-label="닫기">✕</button></div>
+  <canvas id="cardCanvas" class="card-img" width="1080" height="1920" role="img" aria-label="별자리 카드"></canvas>
   <div class="row">
-    <button class="btn" type="button" id="saveCard" style="flex:1">이미지 저장</button>
-    <button class="btn line" type="button" id="shareCard" style="flex:1" hidden>공유</button>
+    <button class="btn" type="button" id="saveCard">이미지 저장</button>
+    <button class="btn line" type="button" id="shareCard" hidden>공유하기</button>
   </div>
 </dialog>
 
-<!-- 처음 한 번: 이 폰은 누구 거? -->
-<dialog class="sheet" id="whoSheet" aria-labelledby="whoTitle">
-  <div class="sheet-head"><div><h2 id="whoTitle">이 폰의 주인은 누구?</h2><p>고른 사람의 기록만 이 폰에서 바꿀 수 있어요. 나중에 설정에서 바꿀 수 있어요.</p></div></div>
-  <div class="who-pick" id="whoPick"></div>
-</dialog>
+<div class="tour" id="tour" hidden>
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-tip" id="tourTip" role="dialog" aria-live="polite">
+    <div class="stp" id="tourStep"></div>
+    <p id="tourText"></p>
+    <div class="row"><button class="link" type="button" id="tourSkip">건너뛰기</button><button class="btn sm" type="button" id="tourNext">다음</button></div>
+  </div>
+</div>
 
 <div id="live" class="sr" aria-live="polite"></div>
 
@@ -377,9 +364,10 @@ dialog::backdrop { background: rgba(79, 63, 94, .4); }
 'use strict';
 
 /* ═════════════ 고정 값 ═════════════ */
-const TOTAL = 100;
+const { SIGNS, COLORS, TOTAL, offsets, signOf, locate, range, litDays, meteors } = window.SKY;
 const KEY = 'independent_couple_squat_200_v2';   // 예전 버전 기록과 이어지도록 이름 유지
 const EXT = 'squat_ext_v2';
+const DEL = 'squat_pending_del';                  // 오프라인에서 지운 기록 (동기화 때 되살아나지 않게)
 const ROOM = 'squat-1a36ff9ae15f09ed';
 const FIREBASE = {
   apiKey: "AIzaSyDMfzo6RFNB9sdbJ0uDWZ7pLucmv-JB9rQ",
@@ -389,13 +377,15 @@ const FIREBASE = {
   messagingSenderId: "528849043117",
   appId: "1:528849043117:web:e83d16dfd633711aa61024"
 };
-const AVATARS = [['🐰', '토끼'], ['🐻', '곰돌이'], ['🐹', '햄찌'], ['🐥', '병아리'], ['🐱', '야옹이'], ['🐶', '멍멍이'], ['🐼', '판다'], ['🐨', '코알라'], ['🐧', '펭귄'], ['🦦', '수달'], ['🐻‍❄️', '흰곰'], ['🦊', '여우']];
-const REACTS = ['🫶', '🥰', '💗', '🤩', '🌸'];
 // 웹 푸시 키 (선택): Firebase 콘솔 > 프로젝트 설정 > 클라우드 메시징 > 웹 푸시 인증서의 '키 쌍'. 비워 두면 Firebase 기본 키를 써요
 const VAPID_KEY = '';
 const PUSH_TOKEN = 'squat_push_token', PUSH_OWNER = 'squat_push_owner';
-const PASS_EVERY = 10;   // 10일마다 보호권 1장
-const PASS_MAX = 10;
+const PASS_EVERY = 10;   // 10일마다 휴식 쿠폰 1장
+const PASS_MAX = 20;
+const DAY_SHIFT = 4 * 36e5;   // 새벽 4시까지는 전날로 침
+const COLOR = Object.fromEntries(COLORS.map(([k, , h]) => [k, h]));
+const STAR_ICON = 'M50 10 L61 38 L91 40 L68 59 L76 88 L50 72 L24 88 L32 59 L9 40 L39 38 Z';
+const DEFAULT_NAME = { 1: '나', 2: '파트너' };
 
 /* ═════════════ 도우미 ═════════════ */
 const $ = id => document.getElementById(id);
@@ -406,40 +396,50 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sameSet = (arr, set) => arr.length === set.size && arr.every(x => set.has(x));
 const confettiSafe = o => { try { if (window.confetti) window.confetti(o); } catch (e) {} };
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const shifted = () => new Date(Date.now() - DAY_SHIFT);
 const dateOf = day => { const d = parseYmd(S.start); d.setDate(d.getDate() + day - 1); return d; };
 const dateLabel = day => { const d = dateOf(day); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; };
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
 /* ═════════════ 상태 ═════════════ */
 const defaultBets = () => [
-  { id: 1, milestone: 25, reward: '아이스크림 사주기', done: false },
-  { id: 2, milestone: 50, reward: '마사지 15분', done: false },
-  { id: 3, milestone: 75, reward: '영화 보기', done: false },
-  { id: 4, milestone: 100, reward: '맛집 저녁', done: false }
+  { id: 1, milestone: offsets[1], reward: '아이스크림 사 주기', done: false },
+  { id: 2, milestone: offsets[4], reward: '마사지 15분', done: false },
+  { id: 3, milestone: offsets[8], reward: '영화 보기', done: false },
+  { id: 4, milestone: TOTAL, reward: '맛집 저녁', done: false }
 ];
 const S = {
-  start: ymd(new Date()),
-  p: { 1: { name: '나', avatar: '🐻' }, 2: { name: '파트너', avatar: '🐰' } },
+  start: ymd(shifted()),
+  p: { 1: { name: DEFAULT_NAME[1], sign: -1, color: 'pink' }, 2: { name: DEFAULT_NAME[2], sign: -1, color: 'sky' } },
   data: { 1: new Set(), 2: new Set() },
   pass: { 1: new Set(), 2: new Set() },
-  react: { 1: {}, 2: {} },   // react[n][day] = n이 상대의 그날 기록에 남긴 이모지
+  del: { data: new Set(), pass: new Set() },
   bets: defaultBets(),
-  goal: 100, me: 1, meChosen: false, remind: '21:00'
+  goal: 100, me: 1, meChosen: false, remind: '21:00', weekly: true
 };
 const other = () => (S.me === 1 ? 2 : 1);
 const nums = a => (Array.isArray(a) ? a.map(Number).filter(Number.isFinite) : []);
+const pc = n => COLOR[S.p[n].color] || COLOR[n === 1 ? 'pink' : 'sky'];
+const nameOf = n => S.p[n].name || DEFAULT_NAME[n];
 
 function mine(n) {
-  const o = { ['p' + n + 'Data']: [...S.data[n]], ['p' + n]: S.p[n], ['p' + n + 'Pass']: [...S.pass[n]], ['p' + n + 'React']: S.react[n] };
-  if (n === S.me && S.meChosen) o['p' + n + 'Remind'] = S.remind;   // 예약 알림 시각 (GitHub Actions가 읽음)
+  const o = { ['p' + n + 'Data']: [...S.data[n]], ['p' + n]: S.p[n], ['p' + n + 'Pass']: [...S.pass[n]] };
+  if (n === S.me && S.meChosen) { o['p' + n + 'Remind'] = S.remind; o['p' + n + 'Weekly'] = S.weekly; }   // GitHub Actions가 읽음
   return o;
+}
+function parseProfile(v, cur) {
+  if (!v || typeof v !== 'object') return cur;
+  const sign = Number.isInteger(v.sign) && v.sign >= 0 && v.sign < 12 ? v.sign : cur.sign;
+  return { name: String(v.name || cur.name).slice(0, 12), sign, color: COLOR[v.color] ? v.color : cur.color };
 }
 function applyPerson(n, o) {
   if (o['p' + n + 'Data']) S.data[n] = new Set(nums(o['p' + n + 'Data']));
   if (o['p' + n + 'Pass']) S.pass[n] = new Set(nums(o['p' + n + 'Pass']));
-  if (o['p' + n + 'React'] && typeof o['p' + n + 'React'] === 'object') S.react[n] = { ...o['p' + n + 'React'] };
   if (n === S.me && typeof o['p' + n + 'Remind'] === 'string') S.remind = o['p' + n + 'Remind'];
-  if (o['p' + n] && typeof o['p' + n] === 'object') S.p[n] = { name: String(o['p' + n].name || S.p[n].name).slice(0, 12), avatar: String(o['p' + n].avatar || S.p[n].avatar) };
+  if (n === S.me && typeof o['p' + n + 'Weekly'] === 'boolean') S.weekly = o['p' + n + 'Weekly'];
+  S.p[n] = parseProfile(o['p' + n], S.p[n]);
 }
 function applyAll(o) {
   applyPerson(1, o); applyPerson(2, o);
@@ -447,379 +447,533 @@ function applyAll(o) {
   if (Array.isArray(o.bets)) S.bets = o.bets;
   if (o.goal) S.goal = Math.max(1, +o.goal || 100);
 }
-// 100일 범위 밖 기록 정리 + 예전(200일) 내기 일차를 절반으로 + 완료한 날의 보호권은 돌려받기
 function tidy() {
   [1, 2].forEach(n => {
-    S.data[n] = new Set([...S.data[n]].filter(d => d >= 1 && d <= TOTAL));
-    S.pass[n] = new Set([...S.pass[n]].filter(d => d >= 1 && d <= TOTAL && !S.data[n].has(d)));
+    S.data[n] = new Set([...S.data[n]].filter(d => d >= 1));
+    S.pass[n] = new Set([...S.pass[n]].filter(d => d >= 1 && !S.data[n].has(d)));
   });
-  if (S.bets.some(b => b.milestone > TOTAL)) S.bets = S.bets.map(b => ({ ...b, milestone: Math.max(1, Math.min(TOTAL, Math.round(b.milestone * TOTAL / 200))) }));
+  S.bets = S.bets.map(b => ({ ...b, milestone: Math.max(1, Math.min(TOTAL, +b.milestone || 1)) }));
 }
 function load() {
-  try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) applyAll(o); } catch (e) {}
+  try { const o = JSON.parse(store.get(KEY) || 'null'); if (o) applyAll(o); } catch (e) {}
   try {
-    const x = JSON.parse(localStorage.getItem(EXT) || '{}');
+    const x = JSON.parse(store.get(EXT) || '{}');
     if (x.goal) S.goal = Math.max(1, +x.goal || 100);
     if (x.me === 1 || x.me === 2) { S.me = x.me; S.meChosen = true; }
     if (typeof x.remind === 'string') S.remind = x.remind;
+    if (typeof x.weekly === 'boolean') S.weekly = x.weekly;
   } catch (e) {}
+  try { const d = JSON.parse(store.get(DEL) || '{}'); S.del = { data: new Set(nums(d.data)), pass: new Set(nums(d.pass)) }; } catch (e) {}
   tidy();
 }
 function save(push = true) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ ...mine(1), ...mine(2), startDate: S.start, bets: S.bets }));
-    localStorage.setItem(EXT, JSON.stringify(S.meChosen ? { goal: S.goal, me: S.me, remind: S.remind } : { goal: S.goal, remind: S.remind }));
-  } catch (e) {}
+  store.set(KEY, JSON.stringify({ ...mine(1), ...mine(2), startDate: S.start, bets: S.bets }));
+  store.set(EXT, JSON.stringify({ goal: S.goal, remind: S.remind, weekly: S.weekly, ...(S.meChosen ? { me: S.me } : {}) }));
+  store.set(DEL, JSON.stringify({ data: [...S.del.data], pass: [...S.del.pass] }));
   if (push) Cloud.push();
 }
 
 /* ═════════════ 계산 ═════════════ */
-const rawDay = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return dayDiff(parseYmd(S.start), t) + 1; };
-const today = () => Math.max(1, Math.min(TOTAL, rawDay()));
-const phase = () => { const r = rawDay(); return r < 1 ? 'before' : r > TOTAL ? 'after' : 'on'; };
+const rawDay = () => { const t = shifted(); t.setHours(0, 0, 0, 0); return dayDiff(parseYmd(S.start), t) + 1; };
+const today = () => Math.max(1, rawDay());
+const started = () => rawDay() >= 1;
 const counted = (n, d) => S.data[n].has(d) || S.pass[n].has(d);
+const both = d => S.data[1].has(d) && S.data[2].has(d);
+const lit = () => litDays(S.data[1], S.data[2]);
+const litCount = () => Math.min(TOTAL, lit().length);
+const signLit = (i, L = litCount()) => Math.max(0, Math.min(SIGNS[i].stars.length, L - offsets[i]));
+const signsDone = (L = litCount()) => SIGNS.filter((s, i) => signLit(i, L) === s.stars.length).length;
+const meteorInfo = () => meteors(S.data[1], S.data[2], S.pass[1], S.pass[2], started() ? today() : 0);
 function streak(n) {
   let max = 0, t = 0;
-  for (let d = 1; d <= TOTAL; d++) { if (counted(n, d)) { t++; max = Math.max(max, t); } else t = 0; }
-  let cur = 0, d = today();
-  if (!counted(n, d)) d--;                 // 오늘 아직 안 한 건 봐줌
+  const end = started() ? today() : 0;
+  for (let d = 1; d <= end; d++) { if (counted(n, d)) { t++; max = Math.max(max, t); } else t = 0; }
+  let cur = 0, d = end;
+  if (d >= 1 && !counted(n, d)) d--;                 // 오늘 아직 안 한 건 봐줌
   for (; d >= 1 && counted(n, d); d--) cur++;
   return { cur, max };
 }
 const passEarned = () => Math.min(PASS_MAX, 1 + Math.floor((today() - 1) / PASS_EVERY));
 const passLeft = n => Math.max(0, passEarned() - S.pass[n].size);
-const bothDays = () => [...S.data[1]].filter(d => S.data[2].has(d)).length;
-const reactOn = (n, d) => S.react[n === 1 ? 2 : 1][d];   // n의 d일 기록에 상대가 남긴 반응
+const joined = n => !!(S.data[n].size || S.pass[n].size || S.p[n].sign >= 0 || (S.p[n].name && S.p[n].name !== DEFAULT_NAME[n]));
+// 이 별(0부터)은 며칠째에 켜졌나
+const starDay = k => lit()[k];
+
+/* ═════════════ 그림 ═════════════ */
+function avatar(n, size = 44, on = true, sign = S.p[n].sign, color = pc(n)) {
+  const sw = size < 40 ? 6.5 : size < 70 ? 5 : 3.6;
+  const d = sign >= 0 ? SIGNS[sign].art : STAR_ICON;
+  return `<span class="av${on ? ' on' : ''}" style="--s:${size}px;--pc:${color}" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+}
+const starMark = () => `<svg class="starmark" viewBox="0 0 100 100" aria-hidden="true"><path d="${STAR_ICON}" fill="currentColor"/></svg>`;
+
+// 별자리 하나 그리기. k = 별 크기 배율 (작은 칸은 크게)
+function skySvg(i, { litN = 0, focus = -1, state = 'idle', color = '', art = false, artDraw = false, k = 1, id = '' } = {}) {
+  const s = SIGNS[i], P = s.stars;
+  const lines = s.lines.map(([a, b]) => {
+    const on = a < litN && b < litN;
+    return `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" class="${on ? 'ln-lit' : 'ln-dim'}" style="stroke-width:${(on ? .6 : .5) * k}"/>`;
+  }).join('');
+  const stars = P.map(([x, y], j) => {
+    if (j === focus) {
+      const g = state === 'both'
+        ? `<circle cx="${x}" cy="${y}" r="${3.4 * k}" class="st-halo"/><circle cx="${x}" cy="${y}" r="${1.9 * k}" class="st-lit pop-in"/><circle cx="${x}" cy="${y}" r="${4 * k}" class="focus-both"/>`
+        : state === 'one'
+          ? `<circle cx="${x}" cy="${y}" r="${5 * k}" class="focus-one-halo"/><circle cx="${x}" cy="${y}" r="${2 * k}" class="focus-one"/>`
+          : `<circle cx="${x}" cy="${y}" r="${1.1 * k}" class="st-dim"/><circle cx="${x}" cy="${y}" r="${3.6 * k}" class="focus-ring"/>`;
+      return `<g ${id ? `id="${id}"` : ''} style="--pc:${color}">${g}</g>`;
+    }
+    return j < litN
+      ? `<circle cx="${x}" cy="${y}" r="${3.2 * k}" class="st-halo"/><circle cx="${x}" cy="${y}" r="${1.6 * k}" class="st-lit"/>`
+      : `<circle cx="${x}" cy="${y}" r="${1 * k}" class="st-dim"/>`;
+  }).join('');
+  const artP = art ? `<path d="${s.art}" class="art${artDraw ? ' draw' : ''}" pathLength="1" style="stroke-width:${1.3 * k};opacity:${artDraw ? .9 : .5}"/>` : '';
+  return `<svg viewBox="-8 -8 116 116" role="img" aria-label="${s.name} 별 ${litN}/${P.length}">${artP}${lines}${stars}</svg>`;
+}
 
 /* ═════════════ 소리·효과·토스트 ═════════════ */
 let audio;
 function chime(p = 1) {
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(523.25 * p, t); o.frequency.exponentialRampToValueAtTime(1046.5 * p, t + .15);
-    g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
-    o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .25);
+    const t = audio.currentTime;
+    [0, .09].forEach((dt, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime((i ? 1318.5 : 987.8) * p, t + dt);
+      g.gain.setValueAtTime(.0001, t + dt); g.gain.exponentialRampToValueAtTime(.09, t + dt + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dt + .5);
+      o.connect(g); g.connect(audio.destination); o.start(t + dt); o.stop(t + dt + .55);
+    });
   } catch (e) {}
 }
 let toastTimer;
-function toast(msg) {
+function toast(msg, tip = false) {
   document.querySelectorAll('.toast').forEach(e => e.remove());
-  const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.appendChild(d);
+  const d = document.createElement('div'); d.className = 'toast' + (tip ? ' tip' : ''); d.textContent = msg; document.body.appendChild(d);
   $('live').textContent = msg;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => d.remove(), 2800);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => d.remove(), tip ? 5200 : 2800);
 }
-function fly(icon) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (let i = 0; i < 10; i++) setTimeout(() => {
-    const e = document.createElement('div'); e.className = 'fly'; e.textContent = icon;
-    e.style.left = `${Math.random() * 80 + 10}%`; e.style.top = `${Math.random() * 40 + 45}%`;
-    document.body.appendChild(e); setTimeout(() => e.remove(), 1100);
-  }, i * 80);
+function tipOnce(key, msg) {
+  if (store.get('sky_tip_' + key)) return;
+  store.set('sky_tip_' + key, '1');
+  setTimeout(() => toast(msg, true), 900);
 }
-const celebrate = () => confettiSafe({ particleCount: 90, spread: 75, origin: { y: .6 }, colors: ['#FF7A2F', '#2F6BFF', '#E9B200', '#FFFFFF'] });
+function meteorFx() {
+  if (reduced()) return;
+  const e = document.createElement('div'); e.className = 'meteor'; document.body.appendChild(e); setTimeout(() => e.remove(), 1500);
+}
+const sparkle = () => confettiSafe({ particleCount: 70, spread: 70, startVelocity: 28, gravity: .6, scalar: .8, shapes: ['star'], origin: { y: .35 }, colors: ['#FFF4D6', '#E8C98A', pc(S.me)] });
 
 /* ═════════════ 동작 ═════════════ */
-let pop = null;   // 방금 채운 반쪽만 애니메이션
-
 function canEdit(d) {
   const r = rawDay();
   if (r < 1) { toast('아직 챌린지 시작 전이에요'); return false; }
   if (d > r) { toast('아직 오지 않은 날이에요'); return false; }
   return true;
 }
+function setDone(n, d, on) {
+  if (on) { S.data[n].add(d); S.pass[n].delete(d); S.del.data.delete(d); }
+  else { S.data[n].delete(d); S.del.data.add(d); }
+}
 function toggleDone(d) {
   const n = S.me, o = other();
   if (!canEdit(d)) return;
   const had = S.data[n].has(d);
-  if (had) S.data[n].delete(d);
-  else { S.data[n].add(d); S.pass[n].delete(d); pop = `${n}-${d}`; }
-  chime(n === 1 ? 1 : 1.25);
-  save(); render(); pop = null;
+  if (had && S.data[o].has(d) && !confirm(`${d === today() ? '오늘의' : `${d}일째`} 별이 꺼져요. 취소할까요?`)) return;
+  setDone(n, d, !had);
+  chime(had ? .8 : 1);
+  save(); render();
   if (had) return;
-  if (S.data[o].has(d)) celebrate();
-  if (d === today() && phase() === 'on') {
-    Notify.send(o, `${S.p[n].avatar} ${S.p[n].name} 오늘 완료`, S.data[o].has(d) ? '둘 다 완료했어요!' : '이제 당신 차례예요');
-  }
-  checkBets();
+  if (S.data[o].has(d)) { sparkle(); if (d === today()) tipOnce('star', '오늘의 별을 켰어요! 우리 하늘 탭에서 12궁 전체를 볼 수 있어요'); }
+  if (d === today()) Notify.send(o, `${nameOf(n)}님 오늘 완료`, S.data[o].has(d) ? '오늘의 별이 켜졌어요 ✦' : '이제 당신만 하면 오늘의 별이 켜져요');
+  checkEvents();
 }
 function togglePass(d) {
   const n = S.me;
   if (!canEdit(d)) return;
-  if (S.pass[n].has(d)) { S.pass[n].delete(d); toast('휴식 쿠폰을 돌려받았어요'); }
+  if (S.pass[n].has(d)) { S.pass[n].delete(d); S.del.pass.add(d); toast('휴식 쿠폰을 돌려받았어요'); }
   else {
     if (S.data[n].has(d)) return;
     if (!passLeft(n)) { toast(`남은 휴식 쿠폰이 없어요. ${PASS_EVERY}일마다 1장씩 생겨요`); return; }
-    S.pass[n].add(d); pop = `${n}-${d}`;
-    toast(`${d}일째는 푹 쉬어요 💤 연속 기록은 그대로예요`);
-  }
-  save(); render(); pop = null;
-}
-function react(d, emoji) {
-  const n = S.me, o = other();
-  if (!S.data[o].has(d)) return;
-  if (S.react[n][d] === emoji) { delete S.react[n][d]; }
-  else {
-    S.react[n][d] = emoji; fly(emoji); chime(1.5);
-    Notify.send(o, `${emoji} 반응이 왔어요`, `${S.p[n].name}님이 Day ${d} 기록에 ${emoji}를 남겼어요`);
+    S.pass[n].add(d); S.del.pass.delete(d);
+    toast(`${d === today() ? '오늘' : `${d}일째`}은 푹 쉬어요. 연속 기록은 이어져요`);
   }
   save(); render();
 }
-function poke(type) {
-  const n = S.me, nm = S.p[n].name;
-  const m = {
-    poke: ['👉', '스쿼트할 시간이에요', `${nm}님이 콕 찔렀어요. 오늘 ${S.goal}개 잊지 마세요`],
-    heart: ['💗', '하트가 왔어요', `${nm}님이 응원을 보냈어요`],
-    coupon: ['🍬', '칭찬 사탕이 왔어요', `${nm}님이 "수고했어" 사탕을 보냈어요`]
-  }[type];
-  fly(m[0]); chime(1.5);
-  Notify.send(other(), `${m[0]} ${m[1]}`, m[2]).then(ok => toast(ok ? `${S.p[other()].name}님에게 보냈어요` : '보내지 못했어요. 인터넷 연결을 확인하세요'));
-}
 function checkBets() {
-  const both = bothDays(); let hit = false;
+  const L = litCount(); let hit = false;
   S.bets.forEach(b => {
-    if (!b.reached && both >= b.milestone) {
+    if (!b.reached && L >= b.milestone) {
       b.reached = hit = true;
-      Notify.local('🎀 내기 달성', `둘 다 ${b.milestone}일 완료! ${b.reward}`);
-      celebrate();
+      // 처음 실행(기준점 전)에는 조용히 표시만: 예전 선물이 한꺼번에 울리지 않게
+      if (b.reward && store.get('sky_done_seen') !== null) Notify.local('선물이 도착했어요', `별 ${b.milestone}개를 켰어요! ${b.reward}`);
     }
+    if (b.reached && L < b.milestone) { b.reached = false; hit = true; }
   });
-  if (hit) { save(); renderBets(); }
+  if (hit) save();
+}
+// 별자리 완성·유성은 이 폰에서 처음 본 순간 한 번만 알림
+function checkEvents() {
+  checkBets();
+  const done = signsDone(), m = meteorInfo().count;
+  const sd = store.get('sky_done_seen'), sm = store.get('sky_meteor_seen');
+  // 기준점은 서버와 한 번 맞춘 뒤에 잡음 (상대 기록이 오기 전 숫자로 잡으면 옛 별자리를 다시 축하하게 됨). 기준점은 내려가지 않음
+  if ((sd === null || sm === null) && !Cloud.seen && Cloud.st !== 'err') return;
+  if (sd === null) store.set('sky_done_seen', String(done));
+  else if (done > +sd) { store.set('sky_done_seen', String(done)); setTimeout(() => openDone(done - 1), 700); }
+  if (sm === null) store.set('sky_meteor_seen', String(m));
+  else if (m > +sm) {
+    store.set('sky_meteor_seen', String(m)); meteorFx(); chime(1.3);
+    toast(`유성이 떨어졌어요! 둘이 7일을 이어서 했어요 ☄︎ (지금까지 ${m}개)`, true);
+  }
 }
 
-/* ═════════════ 그리기 ═════════════ */
-const rot = (n, d) => ((d * 37 + n * 61) % 31) - 15;   // 날마다 살짝 다르게 기울어진 도장
-function stamp(n, d, big = false) {
-  const done = S.data[n].has(d), rest = S.pass[n].has(d);
-  if (!done && !rest) return '';
-  const face = done ? esc(S.p[n].avatar) : '💤';
-  const label = big ? `<em>${done ? '참 잘했어요' : '쉬는 날'}</em>` : '';
-  return `<span class="stamp s${n}${rest ? ' rest' : ''}${pop === `${n}-${d}` ? ' press' : ''}" style="--rot:${rot(n, d)}deg" aria-hidden="true"><span>${face}</span>${label}</span>`;
+/* ═════════════ 화면: 오늘 ═════════════ */
+let tab = 'today';
+function todayState() {
+  const d = today(), me = S.me, o = other();
+  const L = litCount(), bt = started() && both(d);
+  const fk = bt ? L - 1 : L;                    // 지금 보여 줄 별 (오늘의 별)
+  return { d, me, o, L, bt, fk, all: fk >= TOTAL };
 }
-const stamps = d => stamp(1, d) + stamp(2, d);
-const stateText = (n, d) => S.data[n].has(d) ? '했어요 ✨' : S.pass[n].has(d) ? '쉬는 날 💤' : (d < rawDay() ? '못 했어요 🥺' : '아직이에요');
-const cs = n => `--c:var(--p${n});--cs:var(--p${n}s);--on:var(--on-p${n})`;
-
 function renderToday() {
-  const ph = phase(), d = today(), me = S.me, o = other(), r = rawDay();
-  let kicker, title, sub;
-  if (ph === 'before') { kicker = '두근두근 시작까지'; title = `D-${1 - r}`; sub = `${dateLabel(1)}에 시작해요`; }
-  else if (ph === 'after') { kicker = '우리 해냈다!'; title = '100일 완주 🎉'; sub = `둘 다 한 날이 ${bothDays()}일이나 돼요`; }
-  else { kicker = '함께한 지'; title = `<em>${d}</em>일째`; sub = `${dateLabel(d)}, ${TOTAL - d === 0 ? '오늘이 마지막 날!' : `완주까지 ${TOTAL - d}일`}`; }
+  const { d, me, o, L, bt, fk, all } = todayState();
+  const meDone = S.data[me].has(d), oDone = S.data[o].has(d), mePass = S.pass[me].has(d), oPass = S.pass[o].has(d);
+  const pre = !started();
+  const { sign, star } = locate(Math.min(fk, TOTAL - 1));
+  const n = SIGNS[sign].stars.length, sl = signLit(sign, L);
+  let state = 'idle', color = '';
+  if (bt) state = 'both';
+  else if (meDone || oDone) { state = 'one'; color = pc(meDone ? me : o); }
 
-  const slot = n => {
-    const isMe = n === me, has = counted(n, d), canTap = isMe && ph === 'on' && !has;
-    const inner = has && ph !== 'before' ? stamp(n, d, true) : `<span class="ghost-av" aria-hidden="true">${esc(S.p[n].avatar)}</span>${canTap ? '<span class="tap" aria-hidden="true">꾹!</span>' : ''}`;
-    const body = `<span class="ring">${inner}</span><span class="nm">${esc(S.p[n].name)}${isMe && S.p[n].name !== '나' ? ' (나)' : ''}</span><span class="st">${ph === 'before' ? '준비 중' : `<b>${stateText(n, d)}</b>`}</span>`;
-    return canTap
-      ? `<button class="slot" type="button" style="${cs(n)}" data-act="done" data-day="${d}" aria-label="오늘 도장 찍기">${body}</button>`
-      : `<div class="slot" style="${cs(n)}">${body}</div>`;
+  let kicker, title, sub;
+  if (pre) { kicker = `시작까지 D-${1 - rawDay()}`; title = SIGNS[0].name; sub = `${dateLabel(1)}에 첫 별을 켜요`; }
+  else if (all) { kicker = `${dateLabel(d)} · 함께한 지 ${d}일째`; title = '12궁을 모두 밝혔어요'; sub = `별 ${TOTAL}개를 함께 켰어요`; }
+  else {
+    kicker = `${dateLabel(d)} · 함께한 지 ${d}일째`; title = SIGNS[sign].name;
+    sub = bt && sl === n ? `<b>별 ${n}개를 모두 켰어요</b>` : `별 <b>${sl}</b> / ${n} · 완성까지 ${n - sl}개`;
+  }
+  const zbar = SIGNS.map((s, i) => `<i class="${i === sign && !all ? 'cur' : ''}"><b style="width:${signLit(i, L) / s.stars.length * 100}%"></b></i>`).join('');
+
+  // 상태 문구
+  const on = nameOf(o);
+  let msg, small = '';
+  if (pre) { msg = '곧 첫 별을 켤 거예요'; small = '시작일은 설정에서 바꿀 수 있어요'; }
+  else if (bt) { msg = '오늘의 별을 켰어요 ✦'; small = sl === n ? `${SIGNS[sign].name} 완성!` : `내일은 ${SIGNS[locate(Math.min(L, TOTAL - 1)).sign].name}의 ${L - offsets[locate(Math.min(L, TOTAL - 1)).sign] + 1}번째 별이에요`; }
+  else if (mePass && oPass) { msg = '오늘은 둘 다 쉬는 날이에요'; small = '별은 내일 켜요. 연속 기록은 그대로예요'; }
+  else if (mePass) { msg = '오늘은 쉬는 날이에요'; small = '별은 내일 켜요. 연속 기록은 그대로예요'; }
+  else if (oPass) { msg = `${esc(on)}님은 오늘 쉬어요`; small = meDone ? '오늘은 별이 켜지지 않아요' : '같이 하는 날 별을 켜요'; }
+  else if (meDone) {
+    msg = `${esc(on)}님만 하면 별이 켜져요`;
+    const r = Cloud.doc && Cloud.doc['p' + o + 'Remind'];
+    small = joined(o) ? `${esc(on)}님을 기다리는 중${r ? ` · 알림 ${esc(r)}` : ''}` : '상대가 아직 연결되지 않았어요';
+  }
+  else if (oDone) { msg = '이제 나만 하면 별이 켜져요'; small = `${esc(on)}님은 벌써 했어요`; }
+  else { msg = '오늘의 별이 기다리고 있어요'; small = `둘 다 ${S.goal.toLocaleString()}개를 하면 별이 켜져요`; }
+
+  const person = n => {
+    const done = S.data[n].has(d), rest = S.pass[n].has(d), isMe = n === me;
+    const st = pre ? '준비 중' : done ? '완료' : rest ? '쉬는 날' : (!isMe && !joined(n)) ? '초대 전' : '아직';
+    return `<div class="person${done ? ' on' : ''}" style="--pc:${pc(n)}">${avatar(n, 40, done)}<div><div class="nm">${esc(nameOf(n))}${isMe ? ' <span class="st">(나)</span>' : ''}</div><div class="st">${st}</div></div></div>`;
   };
 
-  let main = '', subRow = '', recv = '';
-  if (ph === 'on') {
-    const done = S.data[me].has(d), passed = S.pass[me].has(d);
-    main = done
-      ? `<button class="main-btn is-done" style="${cs(me)}" data-act="done" data-day="${d}" type="button">오늘 완료 ✨<small>잘못 눌렀으면 한 번 더 누르세요</small></button>`
-      : passed
-        ? `<button class="main-btn is-done" style="${cs(me)}" data-act="pass" data-day="${d}" type="button">오늘은 쉬는 날 💤<small>누르면 쿠폰을 돌려받아요</small></button>`
-        : `<button class="main-btn" style="${cs(me)}" data-act="done" data-day="${d}" type="button">오늘 ${S.goal.toLocaleString()}개 했어요! 도장 꾹 💪</button>`;
-    if (S.data[o].has(d)) {
-      const mineR = S.react[me][d];
-      subRow = `<div class="sub-actions" role="group" aria-label="${esc(S.p[o].name)}님 오늘 기록에 반응"><span class="lbl">${esc(S.p[o].name)}님이 해냈어요! 반응 남기기</span>${REACTS.map(e => `<button class="chip emoji" type="button" data-act="react" data-day="${d}" data-emoji="${e}" aria-pressed="${mineR === e}" aria-label="${e} 반응">${e}</button>`).join('')}</div>`;
-    } else {
-      subRow = `<div class="sub-actions"><span class="lbl">${esc(S.p[o].name)}님에게 보내기</span>
-        <button class="chip" type="button" data-act="poke" data-type="poke">👉 콕!</button>
-        <button class="chip" type="button" data-act="poke" data-type="heart">💗 하트</button>
-        <button class="chip" type="button" data-act="poke" data-type="coupon">🍬 칭찬 사탕</button></div>`;
-    }
-    const got = reactOn(me, d);
-    if (got) recv = `<p class="received">${esc(S.p[o].name)}님이 보낸 반응 <span>${esc(got)}</span></p>`;
-  }
+  let main = '';
+  if (!pre) {
+    main = meDone
+      ? `<button class="btn wide done-btn is-done" id="doneBtn" style="--pc:${pc(me)}" data-act="done" data-day="${d}" type="button">완료했어요 ✓<small>잘못 눌렀으면 한 번 더 누르세요</small></button>`
+      : mePass
+        ? `<button class="btn wide done-btn is-done" id="doneBtn" style="--pc:${pc(me)}" data-act="pass" data-day="${d}" type="button">쉬는 날이에요<small>누르면 휴식 쿠폰을 돌려받아요</small></button>`
+        : `<button class="btn wide done-btn" id="doneBtn" style="--pc:${pc(me)}" data-act="done" data-day="${d}" type="button">오늘 ${S.goal.toLocaleString()}개 했어요</button>
+           <button class="link" type="button" data-act="pass" data-day="${d}">오늘은 쉴게요 · 휴식 쿠폰 ${passLeft(me)}장</button>`;
+  } else main = `<button class="btn wide" id="doneBtn" disabled type="button">${dateLabel(1)}에 시작해요</button>`;
+  const invite = !joined(o) ? `<button class="btn line wide" type="button" id="inviteBtn" style="margin-top:6px">초대 링크 보내기</button>` : '';
 
-  $('today').innerHTML = `
-    <p class="day-kicker">${kicker}</p>
-    <h2 class="day-title">${title}</h2>
-    <p class="day-sub">${sub}</p>
-    <div class="slots">${slot(1)}${slot(2)}${ph === 'on' && S.data[1].has(d) && S.data[2].has(d) ? '<span class="and" aria-hidden="true">💕</span>' : ''}</div>
-    ${main}${subRow}${recv}`;
+  $('tab-today').innerHTML = `
+    <div class="today-head">
+      <p class="kicker">${kicker}</p>
+      <h2 class="h-title">${title}</h2>
+      <p class="h-sub">${sub}</p>
+    </div>
+    <div class="sky-box">${skySvg(sign, { litN: all ? n : (bt ? star : sl), focus: all ? -1 : star, state, color, art: sl === n, k: 1.15, id: 'todayStar' })}</div>
+    <div class="zbar" id="zodiacBar" role="img" aria-label="12궁 중 ${signsDone(L)}개 완성, 별 ${L}/${TOTAL}">${zbar}</div>
+    <div class="status"><p>${msg}</p>${small ? `<small>${small}</small>` : ''}</div>
+    <div class="people">${person(me)}${person(o)}</div>
+    <div class="actions">${main}${invite}</div>`;
+  $('topTitle').textContent = '우리 하늘';
 }
 
-function renderStats() {
-  $('stats').innerHTML = [1, 2].map(n => {
+/* ═════════════ 화면: 우리 하늘 ═════════════ */
+function renderSky() {
+  const L = litCount(), { fk } = todayState(), cur = fk < TOTAL ? locate(fk).sign : -1;
+  const m = meteorInfo();
+  const tiles = SIGNS.map((s, i) => {
+    const sl = signLit(i, L), n = s.stars.length, done = sl === n;
+    const cls = done ? 'done' : i === cur ? 'cur' : sl ? 'cur' : 'future';
+    const st = done ? '완성 ✦' : i === cur || sl ? `별 ${sl} / ${n}` : `별 ${n}개`;
+    const bd = [S.me, other()].filter(p => S.p[p].sign === i).map(p => `<i style="--pc:${pc(p)}" title="${esc(nameOf(p))}의 별자리"></i>`).join('');
+    const bdLabel = [S.me, other()].filter(p => S.p[p].sign === i).map(p => `${nameOf(p)}의 별자리`).join(', ');
+    return `<button class="ztile ${cls}" type="button" data-story="${i}" aria-label="${s.name}, ${st}${bdLabel ? ', ' + esc(bdLabel) : ''}">
+      ${bd ? `<span class="bday">${bd}</span>` : ''}${skySvg(i, { litN: sl, art: done, k: 2 })}
+      <span class="zn">${s.name}</span><span class="zs">${st}</span></button>`;
+  }).join('');
+  $('tab-sky').innerHTML = `
+    <div class="today-head">
+      <p class="kicker">함께 켠 별</p>
+      <h2 class="h-title">${L} <span style="font-size:20px;color:var(--muted)">/ ${TOTAL}</span></h2>
+      <p class="h-sub">별자리 <b>${signsDone(L)}</b>개 완성 · 유성 <b>${m.count}</b>개</p>
+    </div>
+    <div class="zgrid">${tiles}</div>
+    <ul class="legend">
+      ${[S.me, other()].map(p => `<li><i style="--pc:${pc(p)}"></i>${esc(nameOf(p))}의 별자리${S.p[p].sign >= 0 ? ` (${SIGNS[S.p[p].sign].name})` : ''}</li>`).join('')}
+    </ul>
+    <p class="hint" style="text-align:center">별자리를 누르면 이야기를 볼 수 있어요</p>`;
+}
+
+/* ═════════════ 화면: 기록 ═════════════ */
+function dayDots(d) {
+  return `<span class="dots">${[S.me, other()].map(n => `<i class="${S.data[n].has(d) ? '' : S.pass[n].has(d) ? 'rest' : 'none'}" style="--pc:${pc(n)}"></i>`).join('')}</span>`;
+}
+function renderRecord() {
+  const t = started() ? today() : 0, m = meteorInfo(), L = litCount();
+  let week = '', wkStars = 0;
+  for (let d = t - 6; d <= t; d++) {
+    if (d < 1) { week += '<div></div>'; continue; }
+    const dt = dateOf(d), b = both(d); if (b) wkStars++;
+    week += `<button type="button" class="${d === t ? 'today' : ''}" data-day="${d}" aria-label="${dateLabel(d)}, ${b ? '별이 켜진 날' : ''}"><div class="wd">${WD[dt.getDay()]}</div><div class="dn">${dt.getDate()}</div><div class="mk">${b ? starMark() : dayDots(d)}</div></button>`;
+  }
+  const stats = [S.me, other()].map(n => {
     const s = streak(n), days = S.data[n].size;
-    return `<div class="stat" style="${cs(n)}">
-      <h3>${esc(S.p[n].avatar)} ${esc(S.p[n].name)}</h3>
-      <div class="big">${s.cur}<small>일 연속 🌟</small></div>
-      <div class="meter" role="img" aria-label="${days}/${TOTAL}일 완료"><span style="width:${days}%"></span></div>
-      <p>${days}/${TOTAL}일, ${(days * S.goal).toLocaleString()}개</p>
+    return `<div class="stat" style="--pc:${pc(n)}">
+      <div class="who">${avatar(n, 34)}<div><b>${esc(nameOf(n))}</b><small>${S.p[n].sign >= 0 ? SIGNS[S.p[n].sign].name : '별자리 미정'}</small></div></div>
+      <div class="big">${s.cur}<small>일 연속</small></div>
       <p>최고 연속 ${s.max}일</p>
-      <p>💤 휴식 쿠폰 <span class="shield">${passLeft(n)}장</span></p>
+      <p>완료 ${days}일 · ${(days * S.goal).toLocaleString()}개</p>
+      <p>휴식 쿠폰 ${passLeft(n)}장</p>
     </div>`;
   }).join('');
-}
-
-function renderBoard() {
-  const t = rawDay(), td = today();
-  let html = '';
-  for (let d = 1; d <= TOTAL; d++) {
-    const any = counted(1, d) || counted(2, d), both = S.data[1].has(d) && S.data[2].has(d);
-    const rx = reactOn(1, d) || reactOn(2, d);
-    const label = `Day ${d}, ${dateLabel(d)}. ${S.p[1].name} ${stateText(1, d)}, ${S.p[2].name} ${stateText(2, d)}`;
-    html += `<button class="tile${both ? ' both' : ''}${d > t ? ' future' : ''}${d === td && phase() === 'on' ? ' is-today' : ''}" type="button" data-day="${d}" aria-label="${esc(label)}">${stamps(d)}<span class="num${any ? '' : ' c'}" aria-hidden="true">${d}</span>${rx ? `<span class="rx" aria-hidden="true">${esc(rx)}</span>` : ''}</button>`;
+  let cells = '';
+  for (let d = 1; d <= t; d++) {
+    const b = both(d);
+    cells += `<button class="dcell${b ? ' lit' : ''}${d === t ? ' is-today' : ''}" type="button" data-day="${d}" aria-label="${d}일째, ${dateLabel(d)}${b ? ', 별이 켜진 날' : ''}"><span>${d}</span>${b ? starMark() : dayDots(d)}</button>`;
   }
-  $('board').innerHTML = html;
-  const a1 = esc(S.p[1].avatar), a2 = esc(S.p[2].avatar);
-  $('legend').innerHTML = `
-    <li><span class="tile both"><span class="stamp s1" style="--rot:-8deg"><span>${a1}</span></span><span class="stamp s2" style="--rot:9deg"><span>${a2}</span></span></span>둘 다 꾹</li>
-    <li><span class="tile"><span class="stamp s1" style="--rot:-8deg"><span>${a1}</span></span></span>한 명만</li>
-    <li><span class="tile"><span class="stamp s1 rest"><span>💤</span></span></span>휴식 쿠폰</li>`;
-  $('boardSummary').textContent = `둘 다 완료 ${bothDays()}일`;
-}
-
-function renderBets() {
-  const both = bothDays();
-  $('betSummary').textContent = `둘 다 한 날 ${bothDays()}일`;
-  $('bets').innerHTML = S.bets.map(b => `
-    <li class="bet${both >= b.milestone ? ' reached' : ''}" data-id="${esc(b.id)}">
-      <label class="ms"><input type="number" min="1" max="${TOTAL}" value="${esc(b.milestone)}" data-f="milestone" inputmode="numeric" aria-label="달성 일수">일</label>
-      <input class="rw" value="${esc(b.reward)}" data-f="reward" aria-label="${esc(b.milestone)}일 달성 보상" maxlength="40">
+  const gifts = S.bets.map(b => {
+    const reached = L >= b.milestone, where = locate(b.milestone - 1);
+    const info = reached ? `${SIGNS[where.sign].name} ${where.star + 1}번째 별 · 도착했어요` : `${SIGNS[where.sign].name} ${where.star + 1}번째 별 · 별 ${b.milestone - L}개 남음`;
+    return `<li class="gift${reached ? ' reached' : ''}" data-id="${esc(b.id)}">
+      <label class="ms">별<input type="number" min="1" max="${TOTAL}" value="${esc(b.milestone)}" data-f="milestone" inputmode="numeric" aria-label="몇 번째 별에서 받을지">번째</label>
+      <input class="rw" value="${esc(b.reward)}" data-f="reward" aria-label="선물" placeholder="선물 적기" maxlength="40">
       <label class="got"><input type="checkbox" data-f="done" ${b.done ? 'checked' : ''}>받음</label>
-      <button class="del" type="button" data-f="del" aria-label="이 내기 지우기">✕</button>
-    </li>`).join('');
+      <button class="del" type="button" data-f="del" aria-label="이 선물 지우기">✕</button>
+      <span class="where">${info}</span>
+    </li>`;
+  }).join('');
+  $('tab-record').innerHTML = `
+    <div class="today-head"><p class="kicker">기록</p><h2 class="h-title">함께한 ${t}일</h2></div>
+    <div class="sec"><h2>이번 주 <small>${t >= 1 ? `${dateLabel(Math.max(1, t - 6)).replace(/ .요일/, '')} ~ 오늘` : ''}</small></h2>
+      <div class="card"><div class="week">${week}</div>
+      <div class="wk-sum"><span>이번 주 별 <b>${wkStars}개</b></span><span>함께 연속 <b>${m.run}일</b></span><span>유성 <b>${m.count}개</b></span></div>
+      <p class="hint" style="margin-top:8px">둘이 ${7 - (m.run % 7)}일만 더 이어서 하면 유성이 떨어져요 ☄︎</p></div></div>
+    <div class="sec"><h2>두 사람</h2><div class="stats">${stats}</div></div>
+    <div class="sec"><h2>지난 날들 <small>누르면 고칠 수 있어요</small></h2><div class="days">${cells || '<p class="hint">아직 시작 전이에요</p>'}</div></div>
+    <div class="sec"><h2>선물 <small>정한 별을 켜면 받아요</small></h2><ul class="gifts" id="gifts">${gifts}</ul>
+      <button class="add-gift" id="addGift" type="button">+ 선물 추가</button></div>
+    <div class="sec"><button class="btn soft wide" type="button" data-card="-1">우리 하늘 카드 만들기</button></div>`;
 }
 
 function render() {
-  renderToday(); renderStats(); renderBoard(); renderBets();
+  renderToday(); renderSky(); renderRecord();
   if ($('daySheet').open) renderDay(openDay);
+  updateSync();
+}
+function setTab(t) {
+  tab = t;
+  ['today', 'sky', 'record'].forEach(k => { $('tab-' + k).hidden = k !== t; });
+  document.querySelectorAll('.tabbar [data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  scrollTo(0, 0);
 }
 
 /* ── 하루 기록 창 ── */
 let openDay = null;
 function renderDay(d) {
-  const me = S.me, o = other(), t = rawDay();
+  const me = S.me, o = other(), t = rawDay(), b = both(d);
+  const k = b ? lit().indexOf(d) : -1, where = k >= 0 ? locate(k) : null;
   const person = n => {
     const isMe = n === me, done = S.data[n].has(d), passed = S.pass[n].has(d);
     let actions = '';
     if (isMe && d <= t && t >= 1) {
       actions = done
-        ? `<button class="btn line" type="button" data-act="done" data-day="${d}">완료 취소</button>`
-        : `<button class="btn" style="${cs(n)}" type="button" data-act="done" data-day="${d}">했어요 💪</button>`;
+        ? `<button class="btn line sm" type="button" data-act="done" data-day="${d}">완료 취소</button>`
+        : `<button class="btn sm" style="--pc:${pc(n)}" type="button" data-act="done" data-day="${d}">했어요</button>`;
       if (!done) actions += passed
-        ? `<button class="btn line" type="button" data-act="pass" data-day="${d}">쿠폰 돌려받기</button>`
-        : `<button class="btn line" type="button" data-act="pass" data-day="${d}">💤 휴식 쿠폰 쓰기 (${passLeft(n)}장)</button>`;
-      actions = `<div class="row">${actions}</div>`;
-    } else if (isMe) {
-      actions = `<p class="hint">아직 오지 않은 날이에요.</p>`;
-    } else if (done) {
-      const cur = S.react[me][d];
-      actions = `<div class="row" role="group" aria-label="반응 남기기">${REACTS.map(e => `<button class="chip emoji" type="button" data-act="react" data-day="${d}" data-emoji="${e}" aria-pressed="${cur === e}" aria-label="${e} 반응">${e}</button>`).join('')}</div>`;
+        ? `<button class="btn line sm" type="button" data-act="pass" data-day="${d}">쿠폰 돌려받기</button>`
+        : `<button class="btn line sm" type="button" data-act="pass" data-day="${d}">휴식 쿠폰 쓰기 (${passLeft(n)}장)</button>`;
+      actions = `<div class="row" style="margin-top:10px">${actions}</div>`;
     }
-    const got = reactOn(n, d);
-    const gotLine = got ? `<p class="received">${esc(S.p[n === 1 ? 2 : 1].name)}님의 반응 <span>${esc(got)}</span></p>` : '';
-    return `<div class="person" style="${cs(n)}">
-      <h3>${esc(S.p[n].avatar)} ${esc(S.p[n].name)}${isMe && S.p[n].name !== '나' ? ' (나)' : ''}</h3>
-      <p class="st">${d > t ? '아직 오지 않은 날' : stateText(n, d)}</p>
-      ${actions}${gotLine}</div>`;
+    const st = d > t ? '아직 오지 않은 날' : done ? '완료' : passed ? '쉬는 날' : '못 했어요';
+    return `<div class="card" style="--pc:${pc(n)};margin-bottom:10px"><div style="display:flex;align-items:center;gap:10px">${avatar(n, 40, done)}<div><b style="font-weight:500">${esc(nameOf(n))}${isMe ? ' (나)' : ''}</b><div class="hint" style="margin:0">${st}</div></div></div>${actions}</div>`;
   };
   $('daySheet').innerHTML = `
-    <div class="sheet-head"><div><h2 id="dayTitle">${d}일째</h2><p>${dateLabel(d)}</p></div>
+    <div class="sheet-head"><div><h2 id="dayTitle">${d}일째</h2><p>${dateLabel(d)}${where ? ` · ${SIGNS[where.sign].name}의 ${where.star + 1}번째 별` : ''}</p></div>
     <button class="close" type="button" data-close aria-label="닫기">✕</button></div>
     ${person(me)}${person(o)}
-    <p class="hint">💤 휴식 쿠폰은 ${PASS_EVERY}일마다 1장씩 생겨요. 쉰 날도 연속 기록은 이어지지만 완료 일수와 개수에는 들어가지 않아요.</p>`;
+    <p class="hint">휴식 쿠폰은 ${PASS_EVERY}일마다 1장씩 생겨요. 쉰 날은 별이 켜지지 않지만 연속 기록은 이어져요.</p>`;
 }
 function showDay(d) { openDay = d; renderDay(d); if (!$('daySheet').open) $('daySheet').showModal(); }
 
-/* ── 설정 창 ── */
-function fillSettings() {
-  const opts = AVATARS.map(([e, n]) => `<option value="${e}">${e} ${n}</option>`).join('');
-  [1, 2].forEach(n => {
-    const sel = $(`fP${n}Av`); sel.innerHTML = opts;
-    if (![...sel.options].some(o => o.value === S.p[n].avatar)) sel.insertAdjacentHTML('afterbegin', `<option value="${esc(S.p[n].avatar)}">${esc(S.p[n].avatar)}</option>`);
-    sel.value = S.p[n].avatar; $(`fP${n}Name`).value = S.p[n].name;
-    const lock = n !== S.me; sel.disabled = lock; $(`fP${n}Name`).disabled = lock;
-    $(`fP${n}Label`).textContent = `도전자 ${n}${n === S.me ? ' (나)' : ' (상대가 바꿀 수 있어요)'}`;
-  });
-  $('fStart').value = S.start; $('fGoal').value = S.goal; $('fMe').value = S.me; $('fRemind').value = S.remind;
-  renderPush();
-}
-function saveSettings(ev) {
-  ev.preventDefault();
-  const start = $('fStart').value || S.start;
-  if (start !== S.start && (S.data[1].size || S.data[2].size || S.pass[1].size || S.pass[2].size) &&
-      !confirm('시작일을 바꾸면 지금까지 찍은 기록이 새 시작일 기준으로 다시 놓여요. (예: Day 3 기록은 새 시작일의 3일째로)\n두 사람 모두에게 적용돼요. 바꿀까요?')) {
-    $('fStart').value = S.start; return;
-  }
-  S.start = start;
-  S.goal = Math.max(1, parseInt($('fGoal').value, 10) || 100);
-  const n = S.me;
-  S.p[n] = { name: $(`fP${n}Name`).value.trim().slice(0, 12) || S.p[n].name, avatar: $(`fP${n}Av`).value };
-  const newMe = +$('fMe').value;
-  const meChanged = newMe !== S.me;
-  // 다른 사람으로 바꾸면 그 사람의 알림 시각을 가져옴 (내 시각을 상대 자리에 덮어쓰지 않게)
-  if (meChanged) { const r = Cloud.doc && Cloud.doc['p' + newMe + 'Remind']; S.remind = typeof r === 'string' ? r : '21:00'; }
-  S.me = newMe; S.meChosen = true;
-  save(); render(); startServices(meChanged);
-  $('settingsSheet').close(); toast('저장했어요');
+/* ── 이야기 ── */
+function openStory(i) {
+  const s = SIGNS[i], L = litCount(), sl = signLit(i, L), n = s.stars.length, done = sl === n;
+  const fans = [S.me, other()].filter(p => S.p[p].sign === i).map(p => esc(nameOf(p)));
+  $('storySheet').innerHTML = `
+    <div class="sheet-head"><div></div><button class="close" type="button" data-close aria-label="닫기">✕</button></div>
+    <svg class="story-art" viewBox="-8 -8 116 116" aria-hidden="true"><path d="${s.art}" class="art" style="stroke-width:1.2;opacity:${done ? .85 : .3}"/></svg>
+    <h2 class="story-title" id="storyTitle">${s.name}</h2>
+    <p class="story-range">${range(i)}${fans.length ? ` · ${fans.join(', ')}님의 별자리` : ''}</p>
+    <p class="story-body">${esc(s.story)}</p>
+    <div class="facts"><div><small>가장 밝은 별</small><b>${s.bright}</b></div><div><small>잘 보이는 때</small><b>${s.season}</b></div><div><small>주요 별</small><b>${n}개</b></div></div>
+    ${done ? `<button class="btn wide" type="button" data-card="${i}">카드로 저장</button>`
+      : `<p class="hint" style="text-align:center">${sl ? `별 ${n - sl}개를 더 켜면 완성돼요` : '아직 차례가 오지 않았어요. 앞의 별자리를 먼저 채워요'}</p>`}`;
+  if (!$('storySheet').open) $('storySheet').showModal();
 }
 
-/* ── 공유 카드 ── */
-async function drawCard() {
-  const c = $('shareCanvas'), x = c.getContext('2d'), W = 1080;
-  try { await Promise.all(['400 80px "Jua"', '400 30px "Gowun Dodum"'].map(f => document.fonts.load(f, '스쿼트Day'))); } catch (e) {}
-  const css = getComputedStyle(document.documentElement), v = k => css.getPropertyValue(k).trim();
-  const P = { paper: v('--paper'), ink: v('--ink'), muted: v('--muted'), line: v('--line'), 1: v('--p1'), 2: v('--p2'), surface: '#FFFFFF' };
-  const disp = `"Jua", sans-serif`, body = `"Gowun Dodum", sans-serif`;
-  x.fillStyle = P.paper; x.fillRect(0, 0, W, W);
-  x.fillStyle = P.ink; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
-  x.font = `400 76px ${disp}`; x.fillText('말랑말랑 스쿼트 100일', 72, 140);
-  x.font = `500 30px ${body}`; x.fillStyle = P.muted;
-  const ph = phase();
-  x.fillText(ph === 'after' ? '완주!' : ph === 'before' ? `${dateLabel(1)} 시작` : `Day ${today()}, ${dateLabel(today())}`, 72, 192);
-  // 보드
-  const bx = 72, by = 250, cell = 54, gap = 6;
-  for (let d = 1; d <= TOTAL; d++) {
-    const i = d - 1, cx = bx + (i % 10) * (cell + gap), cy = by + Math.floor(i / 10) * (cell + gap);
-    const both = S.data[1].has(d) && S.data[2].has(d);
-    x.fillStyle = both ? '#FFF5D6' : P.surface; roundRect(x, cx, cy, cell, cell, 10); x.fill();
-    [1, 2].forEach(n => {
-      const done = S.data[n].has(d), rest = S.pass[n].has(d);
-      if (!done && !rest) return;
-      const k = n === 1 ? .36 : .64, X = cx + cell * k, Y = cy + cell * k, R = cell * .31;
-      x.save(); x.translate(X, Y); x.rotate(rot(n, d) * Math.PI / 180);
-      x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2);
-      x.fillStyle = done ? (n === 1 ? '#FFE3EC' : '#DDF0FF') : '#FFFFFF'; x.fill();
-      x.lineWidth = 2.5; x.strokeStyle = P[n]; x.setLineDash(done ? [] : [4, 3]); x.stroke(); x.setLineDash([]);
-      if (done) { x.beginPath(); x.arc(0, 0, R - 4, 0, Math.PI * 2); x.lineWidth = 1.2; x.stroke(); }
-      x.font = `${Math.round(R * 1.05)}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillText(done ? S.p[n].avatar : '💤', 0, 1);
-      x.restore();
-    });
-    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
-    x.strokeStyle = both ? '#FFD978' : P.line;
- x.lineWidth = 2; roundRect(x, cx, cy, cell, cell, 10); x.stroke();
-  }
-  // 두 사람 숫자
-  const sx = 72 + 10 * (cell + gap) + 40;
-  [1, 2].forEach((n, k) => {
-    const y0 = 290 + k * 330, s = streak(n);
-    x.fillStyle = P[n]; roundRect(x, sx, y0 - 26, 18, 18, 4); x.fill();
-    x.fillStyle = P.ink; x.font = `600 32px ${body}`; x.fillText(`${S.p[n].avatar} ${S.p[n].name}`, sx + 30, y0 - 8);
-    x.font = `400 96px ${disp}`; x.fillText(`${S.data[n].size}`, sx, y0 + 100);
-    x.font = `500 26px ${body}`; x.fillStyle = P.muted;
-    x.fillText(`/${TOTAL}일 완료`, sx, y0 + 146);
-    x.fillText(`${s.cur}일 연속, 최고 ${s.max}일`, sx, y0 + 186);
-  });
-  x.fillStyle = P.ink; x.font = `600 32px ${body}`;
-  x.fillText(`둘 다 해낸 날 ${bothDays()}일 💕`, 72, 1000);
+/* ── 별자리 완성 ── */
+function openDone(i) {
+  const s = SIGNS[i], n = s.stars.length, lastDay = starDay(offsets[i] + n - 1) || today();
+  const gifts = S.bets.filter(b => b.milestone > offsets[i] && b.milestone <= offsets[i] + n && b.reward);
+  $('doneSheet').innerHTML = `
+    <div class="sheet-head"><div></div><button class="close" type="button" data-close aria-label="닫기">✕</button></div>
+    <p class="done-kicker">CONSTELLATION ${i + 1} / 12</p>
+    <div class="sky-box" style="margin-top:4px">${skySvg(i, { litN: n, art: true, artDraw: true, k: 1.1 })}</div>
+    <h2 class="story-title" id="doneTitle">${s.name} 완성!</h2>
+    <p class="story-range">함께 켠 별 ${n}개 · ${lastDay}일째에 완성했어요</p>
+    ${gifts.length ? `<div class="gift-got">${gifts.map(b => `선물 도착 · <b>${esc(b.reward)}</b>`).join('<br>')}</div>` : ''}
+    <div class="row" style="margin-top:20px">
+      <button class="btn line" type="button" data-story="${i}">이야기 보기</button>
+      <button class="btn" type="button" data-card="${i}">카드로 저장</button>
+    </div>
+    <p class="hint" style="text-align:center">${i < 11 ? `다음은 ${SIGNS[i + 1].name}예요. 별 ${SIGNS[i + 1].stars.length}개를 켜 봐요` : '황도 12궁을 모두 밝혔어요. 정말 대단해요!'}</p>`;
+  if (!$('doneSheet').open) $('doneSheet').showModal();
+  chime(1.2); setTimeout(sparkle, 2200);
 }
-function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
-const cardName = () => `스쿼트100일_${ymd(new Date())}.png`;
+
+/* ── 카드 ── */
+async function drawCard(i) {
+  const c = $('cardCanvas'), x = c.getContext('2d'), W = 1080, H = 1920;
+  try { await Promise.all(['700 80px "Gowun Batang"', '400 30px "Noto Sans KR"', '500 30px "Noto Sans KR"'].map(f => document.fonts.load(f, '우리하늘별자리0123'))); } catch (e) {}
+  const L = litCount(), overall = i < 0, { fk } = todayState();
+  const si = overall ? (fk < TOTAL ? locate(fk).sign : 11) : i;
+  const s = SIGNS[si], n = s.stars.length, sl = overall ? signLit(si, L) : n, done = sl === n;
+  const g = x.createRadialGradient(W / 2, 0, 50, W / 2, H * .3, H);
+  g.addColorStop(0, '#2E3370'); g.addColorStop(.55, '#191C45'); g.addColorStop(1, '#0C0E22');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  let seed = 7 + si * 13; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 160; k++) { x.globalAlpha = .2 + rnd() * .5; x.fillStyle = '#FFF4D6'; x.beginPath(); x.arc(rnd() * W, rnd() * H, rnd() * 1.8 + .4, 0, 7); x.fill(); }
+  x.globalAlpha = 1; x.textAlign = 'center';
+  x.fillStyle = '#E8C98A'; x.font = '500 30px "Noto Sans KR", sans-serif';
+  x.fillText('✦  우 리  하 늘  ✦', W / 2, 170);
+  // 별자리
+  const box = 760, ox = (W - box) / 2, oy = 280, sc = box / 116;
+  x.save(); x.translate(ox + 8 * sc, oy + 8 * sc); x.scale(sc, sc);
+  if (done) { x.strokeStyle = 'rgba(232,201,138,.85)'; x.lineWidth = 1.3; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(new Path2D(s.art)); }
+  s.lines.forEach(([a, b]) => {
+    const on = a < sl && b < sl;
+    x.strokeStyle = on ? 'rgba(255,244,214,.75)' : 'rgba(255,244,214,.2)'; x.lineWidth = on ? .6 : .45;
+    x.setLineDash(on ? [] : [1.4, 1.8]); x.beginPath(); x.moveTo(...s.stars[a]); x.lineTo(...s.stars[b]); x.stroke();
+  });
+  x.setLineDash([]);
+  s.stars.forEach(([sx, sy], j) => {
+    if (j < sl) { x.fillStyle = 'rgba(255,244,214,.18)'; x.beginPath(); x.arc(sx, sy, 3.6, 0, 7); x.fill(); x.fillStyle = '#FFF4D6'; x.beginPath(); x.arc(sx, sy, 1.8, 0, 7); x.fill(); }
+    else { x.fillStyle = 'rgba(255,244,214,.3)'; x.beginPath(); x.arc(sx, sy, 1.1, 0, 7); x.fill(); }
+  });
+  x.restore();
+  x.fillStyle = '#F4F1FF'; x.font = '700 96px "Gowun Batang", serif';
+  x.fillText(done ? s.name : `${s.name} 밝히는 중`, W / 2, 1180);
+  x.fillStyle = '#A9AACF'; x.font = '400 34px "Noto Sans KR", sans-serif';
+  x.fillText(done ? `함께 켠 별 ${n}개` : `별 ${sl} / ${n}`, W / 2, 1250);
+  // 두 사람
+  const ppl = [1, 2], cy = 1440;
+  ppl.forEach((p, k) => {
+    const cx = W / 2 + (k ? 170 : -170), col = pc(p);
+    x.fillStyle = col; x.beginPath(); x.arc(cx, cy, 78, 0, 7); x.fill();
+    x.save(); x.translate(cx - 56, cy - 56); x.scale(1.12, 1.12);
+    x.strokeStyle = '#10122B'; x.lineWidth = 4.2; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.stroke(new Path2D(S.p[p].sign >= 0 ? SIGNS[S.p[p].sign].art : STAR_ICON)); x.restore();
+    x.fillStyle = '#F4F1FF'; x.font = '500 36px "Noto Sans KR", sans-serif'; x.fillText(nameOf(p), cx, cy + 135);
+  });
+  x.fillStyle = '#E8C98A'; x.font = '400 40px "Gowun Batang", serif'; x.fillText('&', W / 2, cy + 14);
+  x.fillStyle = '#8B8DB5'; x.font = '400 30px "Noto Sans KR", sans-serif';
+  const d = started() ? today() : 0, dt = new Date();
+  x.fillText(`함께한 지 ${d}일 · 별 ${L} / ${TOTAL}`, W / 2, 1720);
+  x.fillText(`${dt.getFullYear()}년 ${dt.getMonth() + 1}월 ${dt.getDate()}일`, W / 2, 1770);
+}
+let cardName = '우리하늘.png';
+async function openCard(i) {
+  cardName = `우리하늘_${i >= 0 ? SIGNS[i].name : '진행중'}_${ymd(new Date())}.png`;
+  if (!$('cardSheet').open) $('cardSheet').showModal();
+  await drawCard(i);
+  const can = navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] });
+  $('shareCard').hidden = !can;
+}
+
+/* ═════════════ 설정 ═════════════ */
+function renderSettings() {
+  const me = S.me, o = other();
+  $('settingsSheet').innerHTML = `
+    <div class="sheet-head"><div><h2 id="setTitle">설정</h2></div><button class="close" type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="me-card" style="--pc:${pc(me)}">${avatar(me, 56)}<div><div class="nm">${esc(nameOf(me))}</div><div class="sg">${S.p[me].sign >= 0 ? SIGNS[S.p[me].sign].name : '별자리를 정해 주세요'}</div></div>
+      <button class="btn line sm" type="button" id="editProfile" aria-label="내 프로필 수정">수정</button></div>
+    <div class="partner-line" style="--pc:${pc(o)}">${avatar(o, 30)}<span>${joined(o) ? `${esc(nameOf(o))}${S.p[o].sign >= 0 ? ` · ${SIGNS[S.p[o].sign].name}` : ''} · 상대 프로필은 상대 폰에서 바꿔요` : '상대가 아직 연결되지 않았어요'}</span></div>
+
+    <div class="group"><h3>알림</h3><div class="list">
+      <div class="item"><span>이 폰에서 알림 받기<small id="pushState"></small></span><button class="btn sm" type="button" id="pushBtn" style="--pc:${pc(me)}"></button></div>
+      <label class="item"><span>매일 알림 시각<small>아직 안 했으면 이때 알려줘요</small></span><input type="time" id="fRemind" value="${esc(S.remind)}"></label>
+      <label class="item"><span>일요일 밤 주간 요약<small>이번 주에 켠 별을 알려줘요</small></span><input type="checkbox" class="switch" id="fWeekly" ${S.weekly ? 'checked' : ''}></label>
+      <button class="item" type="button" id="testNotify"><span>알림 미리 보기</span><span class="chev">›</span></button>
+    </div></div>
+
+    <div class="group"><h3>우리 둘이 함께</h3><div class="list">
+      <label class="item"><span>시작일<small>바꾸면 두 사람 모두에게 적용돼요</small></span><input type="date" id="fStart" value="${esc(S.start)}"></label>
+      <label class="item"><span>하루 목표 (개)</span><input type="number" id="fGoal" min="1" max="2000" inputmode="numeric" value="${esc(S.goal)}"></label>
+    </div></div>
+
+    <div class="group"><h3>기타</h3><div class="list">
+      <button class="item" type="button" id="replayTour"><span>사용법 다시 보기</span><span class="chev">›</span></button>
+      <button class="item" type="button" id="exportBtn"><span>백업 파일로 내보내기</span><span class="chev">›</span></button>
+      <label class="item" style="cursor:pointer"><span>백업 파일 불러오기</span><span class="chev">›</span><input type="file" accept=".json,application/json" id="importInput" class="sr"></label>
+      <button class="item danger" type="button" id="resetBtn"><span>내 기록 지우기<small>상대 기록은 그대로예요</small></span></button>
+      <button class="item danger" type="button" id="relinkBtn"><span>처음부터 다시 연결하기<small>이 폰을 다른 사람 자리로 바꿀 때</small></span></button>
+    </div></div>
+    <p class="hint" style="text-align:center;margin-top:18px">${Cloud.msg ? esc(Cloud.msg) : ''}</p>`;
+  renderPush();
+}
+function bindSettings() {
+  $('editProfile').onclick = () => { $('settingsSheet').close(); openProfile('edit'); };
+  $('fRemind').onchange = e => { S.remind = e.target.value; save(); Notify.remind(); renderPush(); toast(S.remind ? `매일 ${S.remind}에 아직 안 했으면 알려줄게요` : '매일 알림을 껐어요'); };
+  $('fWeekly').onchange = e => { S.weekly = e.target.checked; save(); toast(S.weekly ? '일요일 밤에 한 주를 정리해 드릴게요' : '주간 요약을 껐어요'); };
+  $('fStart').onchange = e => {
+    const v = e.target.value;
+    if (!v || v === S.start) return;
+    if ((S.data[1].size || S.data[2].size) && !confirm('시작일을 바꾸면 지금까지의 기록이 새 시작일 기준으로 다시 놓여요. (예: 3일째 기록은 새 시작일의 3일째로)\n두 사람 모두에게 적용돼요. 바꿀까요?')) { e.target.value = S.start; return; }
+    S.start = v; save(); render(); toast('시작일을 바꿨어요');
+  };
+  $('fGoal').onchange = e => { S.goal = Math.max(1, Math.min(2000, parseInt(e.target.value, 10) || 100)); e.target.value = S.goal; save(); render(); toast(`하루 목표를 ${S.goal}개로 정했어요`); };
+  $('pushBtn').onclick = () => (Push.token() ? Push.disable() : Push.enable(true));
+  $('testNotify').onclick = async () => {
+    if (!window.Notification || Notification.permission !== 'granted') return toast('먼저 "이 폰에서 알림 받기"를 켜 주세요');
+    const r = await navigator.serviceWorker.ready;
+    r.showNotification('오늘의 별이 기다리고 있어요', { body: `오늘 ${S.goal}개, 같이 별 켜러 가요`, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'preview' });
+  };
+  $('replayTour').onclick = () => { $('settingsSheet').close(); setTab('today'); setTimeout(startTour, 250); };
+  $('exportBtn').onclick = exportBackup;
+  $('importInput').addEventListener('change', importBackup);
+  $('resetBtn').onclick = resetMine;
+  $('relinkBtn').onclick = relink;
+}
+function openSettings() { renderSettings(); bindSettings(); if (!$('settingsSheet').open) $('settingsSheet').showModal(); }
 
 /* ── 백업 ── */
 function exportBackup() {
   const blob = new Blob([JSON.stringify({ ...mine(1), ...mine(2), startDate: S.start, bets: S.bets, goal: S.goal }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `squat100_backup_${ymd(new Date())}.json`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `우리하늘_백업_${ymd(new Date())}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function importBackup(ev) {
@@ -829,15 +983,169 @@ function importBackup(ev) {
     const o = JSON.parse(t);
     if (!o || typeof o !== 'object' || !('p1Data' in o || 'p2Data' in o)) throw new Error('bad');
     applyAll(o); tidy(); save(); render(); $('settingsSheet').close(); toast('백업 파일을 불러왔어요');
-  }).catch(() => toast('이 파일은 스쿼트 백업 파일이 아니에요'));
+  }).catch(() => toast('이 파일은 우리 하늘 백업 파일이 아니에요'));
 }
 function resetMine() {
-  if (!confirm('내 스탬프, 휴식 쿠폰, 내가 남긴 반응을 모두 지울까요? 상대 기록은 그대로예요.')) return;
-  const n = S.me; S.data[n] = new Set(); S.pass[n] = new Set(); S.react[n] = {};
+  if (!confirm('내 완료 기록과 휴식 쿠폰을 모두 지울까요? 상대 기록은 그대로예요.')) return;
+  const n = S.me; S.data[n].forEach(d => S.del.data.add(d)); S.pass[n].forEach(d => S.del.pass.add(d));
+  S.data[n] = new Set(); S.pass[n] = new Set();
   save(); render(); $('settingsSheet').close(); toast('내 기록을 지웠어요');
 }
+async function relink() {
+  if (!confirm('이 폰의 연결을 끊고 처음 화면부터 다시 시작할까요? 기록은 서버에 그대로 남아 있어요.')) return;
+  try { const t = Push.token(); if (t) await Push.save(+(store.get(PUSH_OWNER) || S.me), null, t); } catch (e) {}
+  [KEY, EXT, DEL, PUSH_TOKEN, PUSH_OWNER].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  location.reload();
+}
 
-/* ═════════════ 알림 (ntfy) ═════════════ */
+/* ═════════════ 프로필 (처음 실행 · 수정) ═════════════ */
+const daysIn = m => [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+let P = null;   // 프로필 창 상태 { mode, slot, month, day, name, color, doc, view }
+function freeColor(slot, partner) {
+  const pref = slot === 1 ? 'pink' : 'sky';
+  const taken = partner && partner.color;
+  return pref !== taken ? pref : COLORS.find(([k]) => k !== taken)[0];
+}
+function occupied(doc, n) {
+  const p = doc['p' + n] || {};
+  return !!((doc['p' + n + 'Data'] || []).length || (doc['p' + n + 'Pass'] || []).length || (doc['p' + n + 'Push'] || []).length
+    || (Number.isInteger(p.sign) && p.sign >= 0) || (p.name && p.name !== DEFAULT_NAME[n]));
+}
+function openProfile(mode) {
+  const me = S.me;
+  P = { mode, slot: me, month: 0, day: 0, name: '', color: S.p[me].color, view: 'form' };
+  if (mode !== 'join') {
+    const sg = S.p[me].sign;
+    if (sg >= 0) { P.month = SIGNS[sg].from[0]; P.day = SIGNS[sg].from[1]; }
+    P.name = S.p[me].name === DEFAULT_NAME[me] ? '' : S.p[me].name;
+  } else P.view = 'loading';
+  renderProfile();
+  if (!$('profileSheet').open) $('profileSheet').showModal();
+  if (mode === 'join') joinLookup();
+}
+async function joinLookup() {
+  P.view = 'loading'; renderProfile();
+  let doc;
+  try { doc = await Cloud.peek(); } catch (e) { P.view = 'offline'; renderProfile(); return; }
+  P.doc = doc || {};
+  const free = [1, 2].filter(n => !occupied(P.doc, n));
+  if (!free.length) { P.view = 'takeover'; renderProfile(); return; }
+  P.slot = free[0];
+  const o = P.slot === 1 ? 2 : 1;
+  P.partner = occupied(P.doc, o) ? parseProfile(P.doc['p' + o], { name: DEFAULT_NAME[o], sign: -1, color: o === 1 ? 'pink' : 'sky' }) : null;
+  P.color = freeColor(P.slot, P.partner);
+  P.view = 'form'; renderProfile();
+}
+function profileSign() { return P.month && P.day ? signOf(P.month, P.day) : -1; }
+function renderProfile() {
+  const el = $('profileSheet');
+  const partner = P.mode === 'join' ? P.partner : (joined(other()) ? S.p[other()] : null);
+  const pColor = partner ? COLOR[partner.color] : '';
+  if (P.view === 'loading') { el.innerHTML = `<div style="display:grid;place-items:center;min-height:60dvh;text-align:center"><div><p class="ask">우리 하늘에 연결하는 중…</p><p class="hint">잠시만 기다려 주세요</p></div></div>`; return; }
+  if (P.view === 'offline') {
+    el.innerHTML = `<p class="ask" id="profTitle">연결하지 못했어요</p><p class="hint">인터넷 연결을 확인하고 다시 시도해 주세요. 지금 바로 시작하려면 자리를 직접 골라요.</p>
+      <div class="pick"><button type="button" data-retry>다시 연결하기</button><button type="button" data-slot="1">첫 번째 사람 자리로 시작</button><button type="button" data-slot="2">두 번째 사람 자리로 시작</button></div>`;
+    return;
+  }
+  if (P.view === 'takeover') {
+    const d = P.doc || {};
+    const list = [1, 2].map(n => {
+      const p = parseProfile(d['p' + n], { name: DEFAULT_NAME[n], sign: -1, color: n === 1 ? 'pink' : 'sky' });
+      return `<button type="button" data-take="${n}">${avatar(n, 44, true, p.sign, COLOR[p.color])}<span><b style="font-weight:500">${esc(p.name)}</b><br><small class="hint" style="margin:0">${p.sign >= 0 ? SIGNS[p.sign].name : '별자리 미정'}</small></span></button>`;
+    }).join('');
+    el.innerHTML = `<p class="ask" id="profTitle">누구의 폰인가요?</p><p class="hint">이미 두 사람이 함께하고 있어요. 이 폰을 쓸 사람을 골라 주세요. 그 사람의 기록이 이 폰으로 이어져요.</p>
+      <div class="pick">${list}</div>${P.mode === 'join' && P.slot && P.backable ? '<button class="link" type="button" data-back>돌아가기</button>' : ''}`;
+    return;
+  }
+  const sg = profileSign();
+  const months = `<option value="">월</option>` + Array.from({ length: 12 }, (_, k) => `<option value="${k + 1}" ${P.month === k + 1 ? 'selected' : ''}>${k + 1}월</option>`).join('');
+  const days = `<option value="">일</option>` + Array.from({ length: P.month ? daysIn(P.month) : 31 }, (_, k) => `<option value="${k + 1}" ${P.day === k + 1 ? 'selected' : ''}>${k + 1}일</option>`).join('');
+  const colors = COLORS.map(([k, nm, h]) => {
+    const taken = partner && partner.color === k;
+    return `<button type="button" data-color="${k}" style="--c:${h}" aria-label="${nm}${taken ? ' (상대가 쓰는 색)' : ''}" aria-pressed="${P.color === k}" ${taken ? 'disabled' : ''}></button>`;
+  }).join('');
+  const waiting = P.mode === 'join' && partner
+    ? `<div class="waiting">${avatar(0, 34, true, partner.sign, pColor)}<span>${esc(partner.name)}님이 기다리고 있어요</span><button class="link" type="button" data-other>제 다른 폰이에요</button></div>` : '';
+  const cta = P.mode === 'edit' ? '저장' : '시작하기';
+  el.innerHTML = `
+    ${P.mode === 'edit' ? '<div class="sheet-head" style="margin:0"><div></div><button class="close" type="button" data-close aria-label="닫기">✕</button></div>' : ''}
+    ${waiting}
+    ${P.mode === 'complete' ? '<div class="waiting">✦ <span>새로워진 우리 하늘이에요. 지금까지의 기록은 그대로 별이 돼요</span></div>' : ''}
+    <p class="ask" id="profTitle">당신의 생일은 언제인가요?</p>
+    <p class="hint" style="margin:0">생일 별자리가 당신의 캐릭터가 돼요</p>
+    <div class="bd"><select id="bMonth" aria-label="생일 월">${months}</select><select id="bDay" aria-label="생일 일">${days}</select></div>
+    <div class="result">${avatar(0, 64, true, sg, COLOR[P.color])}<div>${sg >= 0 ? `<div class="t">당신의 캐릭터</div><div class="n">${SIGNS[sg].name}</div><div class="r">${range(sg)}</div>` : '<div class="t">생일을 고르면 별자리가 나타나요</div>'}</div></div>
+    <label class="field">이름<input id="pName" maxlength="12" placeholder="상대에게 보일 이름" value="${esc(P.name)}" autocomplete="nickname"></label>
+    <div class="field" style="margin-top:18px"><span>내 색${partner ? ` <small>(상대가 쓰는 색은 고를 수 없어요)</small>` : ''}</span><div class="colors" role="group" aria-label="내 색">${colors}</div></div>
+    <button class="btn wide" style="--pc:${COLOR[P.color]};margin-top:24px" type="button" id="pSave" ${sg >= 0 && P.name.trim() ? '' : 'disabled'}>${cta}</button>
+    <p class="note">생일 날짜는 저장하지 않고 별자리만 기억해요</p>`;
+}
+$('profileSheet').addEventListener('change', e => {
+  if (e.target.id === 'bMonth') { P.month = +e.target.value || 0; if (P.day > daysIn(P.month || 1)) P.day = 0; renderProfile(); $('bMonth').focus(); }
+  if (e.target.id === 'bDay') { P.day = +e.target.value || 0; renderProfile(); $('bDay').focus(); }
+});
+$('profileSheet').addEventListener('input', e => {
+  if (e.target.id !== 'pName') return;
+  P.name = e.target.value; const b = $('pSave'); if (b) b.disabled = !(profileSign() >= 0 && P.name.trim());
+});
+$('profileSheet').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.color) { P.color = t.dataset.color; renderProfile(); document.querySelector(`[data-color="${P.color}"]`)?.focus(); return; }
+  if ('retry' in t.dataset) return joinLookup();
+  if (t.dataset.slot) { P.slot = +t.dataset.slot; P.color = freeColor(P.slot, null); P.view = 'form'; return renderProfile(); }
+  if ('other' in t.dataset) { P.view = 'takeover'; P.backable = true; return renderProfile(); }
+  if ('back' in t.dataset) { P.view = 'form'; return renderProfile(); }
+  if (t.dataset.take) return takeOver(+t.dataset.take);
+  if (t.id === 'pSave') return saveProfile();
+});
+$('profileSheet').addEventListener('cancel', e => { if (P && P.mode !== 'edit') e.preventDefault(); });
+function takeOver(n) {
+  S.me = n; S.meChosen = true;
+  if (P.doc) { applyAll(P.doc); tidy(); }
+  save(false);
+  if (S.p[n].sign >= 0) { $('profileSheet').close(); render(); startServices(); toast(`${nameOf(n)}님, 다시 만나서 반가워요`); afterJoin(); }
+  else { P.mode = 'complete'; P.slot = n; P.color = S.p[n].color; P.name = S.p[n].name === DEFAULT_NAME[n] ? '' : S.p[n].name; P.view = 'form'; P.partner = null; renderProfile(); startServices(); }
+}
+function saveProfile() {
+  const sg = profileSign(); if (sg < 0 || !P.name.trim()) return;
+  const first = P.mode === 'join';
+  if (first) { S.me = P.slot; S.meChosen = true; if (P.doc) { applyAll(P.doc); tidy(); } }
+  S.p[S.me] = { name: P.name.trim().slice(0, 12), sign: sg, color: P.color };
+  save(!first); $('profileSheet').close(); render();
+  if (first) startServices();
+  if (P.mode === 'edit') toast('프로필을 바꿨어요');
+  else { toast(`반가워요, ${SIGNS[sg].name} ${S.p[S.me].name}님`); afterJoin(); }
+}
+function afterJoin() { if (!store.get('sky_tour_done')) setTimeout(startTour, 600); }
+
+/* ═════════════ 사용법 안내 ═════════════ */
+const TOUR = [
+  ['doneBtn', '스쿼트를 마치면 여기를 눌러요'],
+  ['todayStar', '둘 다 완료하면 오늘의 별이 켜져요. 한 명만 하면 그 사람 색으로 반짝여요'],
+  ['zodiacBar', '별을 다 켜면 별자리 그림이 완성돼요. 양자리부터 물고기자리까지!']
+];
+let tourStep = 0;
+function startTour() { setTab('today'); tourStep = 0; $('tour').hidden = false; showTour(); }
+function endTour() { $('tour').hidden = true; store.set('sky_tour_done', '1'); }
+function showTour() {
+  const [id, text] = TOUR[tourStep], el = $(id);
+  if (!el) { tourStep < TOUR.length - 1 ? (tourStep++, showTour()) : endTour(); return; }
+  el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+  setTimeout(() => {
+    const r = el.getBoundingClientRect(), pad = 10, h = $('tourHole'), tip = $('tourTip');
+    Object.assign(h.style, { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px` });
+    $('tourStep').textContent = `${tourStep + 1} / ${TOUR.length}`;
+    $('tourText').textContent = text;
+    $('tourNext').textContent = tourStep === TOUR.length - 1 ? '시작하기' : '다음';
+    const below = r.bottom + pad + 14, tipH = tip.offsetHeight || 150;
+    tip.style.top = (below + tipH < innerHeight - 20 ? below : Math.max(16, r.top - pad - 14 - tipH)) + 'px';
+    $('tourNext').focus();
+  }, reduced() ? 0 : 320);
+}
+$('tourNext').onclick = () => { if (tourStep < TOUR.length - 1) { tourStep++; showTour(); } else endTour(); };
+$('tourSkip').onclick = endTour;
+
+/* ═════════════ 알림 (ntfy: 상대에게 '오늘 완료' 보내기) ═════════════ */
 const Notify = {
   topic: n => `squat200-${ROOM}-p${n}`,   // 예전 주제 그대로 (ntfy 앱 구독 유지)
   es: null, timer: null,
@@ -855,21 +1163,16 @@ const Notify = {
     if (!window.EventSource) return;
     this.es = new EventSource(`https://ntfy.sh/${this.topic(S.me)}/sse`);
     this.es.onmessage = e => {
-      try {
-        const m = JSON.parse(e.data); if (m.event !== 'message') return;
-        this.local(m.title || '알림', m.message || '');
-        const c = [...(m.title || '💖')][0];
-        fly(/\p{Extended_Pictographic}/u.test(c) ? c : '💖'); chime(1.5);
-      } catch (x) {}
+      try { const m = JSON.parse(e.data); if (m.event !== 'message') return; this.local(m.title || '알림', m.message || ''); chime(1.2); } catch (x) {}
     };
   },
   remind() {
     clearInterval(this.timer); if (!S.remind || Push.token()) return;   // 푸시를 켠 폰은 서버 알림만
     const tick = () => {
       const n = new Date(), hm = `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
-      if (phase() === 'on' && hm >= S.remind && localStorage.getItem('squat_last_remind') !== n.toDateString() && !counted(S.me, today())) {
-        localStorage.setItem('squat_last_remind', n.toDateString());
-        this.local('⏰ 스쿼트할 시간', `오늘 ${S.goal}개 아직이에요`);
+      if (started() && hm >= S.remind && store.get('squat_last_remind') !== n.toDateString() && !counted(S.me, today())) {
+        store.set('squat_last_remind', n.toDateString());
+        this.local('오늘의 별이 기다리고 있어요', `오늘 ${S.goal}개 아직이에요`);
       }
     };
     tick(); this.timer = setInterval(tick, 20000);
@@ -880,13 +1183,16 @@ const Notify = {
 const loadScript = u => new Promise((ok, no) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
 const SHARED = ['startDate', 'bets', 'goal'];
 const sharedVal = k => (k === 'startDate' ? S.start : S[k]);
+function updateSync() {
+  const b = $('sync'), st = Cloud.st, pend = Cloud.pending > 0;
+  const s = st === 'on' && pend ? 'pending' : st;
+  b.dataset.st = s;
+  b.textContent = { on: '', pending: '저장 대기 중', wait: '연결 중', err: '동기화 오류', off: '' }[s] || '';
+  b.setAttribute('aria-label', { on: '동기화됨', pending: '저장 대기 중', wait: '연결 중', err: '동기화 오류', off: '동기화 꺼짐' }[s]);
+}
 const Cloud = {
-  ref: null, unsub: null, seen: null, doc: null, gen: 0, msg: '',
-  status(st, msg) {
-    this.msg = msg || '';
-    const b = $('sync'); b.dataset.st = st;
-    b.textContent = { on: '동기화됨', wait: '연결 중', err: '동기화 오류', off: '동기화 꺼짐' }[st];
-  },
+  ref: null, unsub: null, seen: null, doc: null, gen: 0, msg: '', st: 'off', pending: 0,
+  status(st, msg) { this.st = st; this.msg = msg || ''; updateSync(); },
   error(e) {
     const c = (e && e.code) || '';
     const m = c === 'permission-denied' ? 'Firestore 규칙이 접근을 막고 있어요'
@@ -895,12 +1201,33 @@ const Cloud = {
       : '동기화 서버에 연결하지 못했어요';
     this.status('err', m);
   },
+  async init() {
+    if (!window.firebase) {
+      const b = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+      await loadScript(b + 'app-compat.js'); await loadScript(b + 'firestore-compat.js');
+    }
+    if (!firebase.apps.length) {
+      firebase.initializeApp(FIREBASE);
+      try { firebase.firestore().settings({ experimentalAutoDetectLongPolling: true, ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
+    }
+    return firebase.firestore().collection('squat_rooms').doc(ROOM);
+  },
+  // 처음 실행 때: 누가 이미 있는지 한 번만 읽기 (이 폰 기록은 올리지 않음)
+  async peek() {
+    const ref = await this.init();
+    const snap = await Promise.race([ref.get({ source: 'server' }), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]);
+    return snap.exists ? snap.data() : {};
+  },
   push() {
     if (!this.ref || !this.seen) return;   // 첫 연결 전에는 올리지 않음 (첫 연결 때 합쳐서 올림)
     const me = S.me, data = { ...mine(me), updatedAt: Date.now() };
-    // 공용 값(시작일·내기·목표)은 이 폰에서 실제로 바꿨을 때만 올림 → 소식 못 받은 폰이 옛 값으로 덮어쓰지 않게
-    if (this.seen) SHARED.forEach(k => { if (!same(sharedVal(k), this.seen[k])) data[k] = sharedVal(k); });
-    this.ref.set(data, { merge: true }).catch(e => this.error(e));
+    // 공용 값(시작일·선물·목표)은 이 폰에서 실제로 바꿨을 때만 올림 → 소식 못 받은 폰이 옛 값으로 덮어쓰지 않게
+    SHARED.forEach(k => { if (!same(sharedVal(k), this.seen[k])) data[k] = sharedVal(k); });
+    this.pending++; updateSync();
+    this.ref.set(data, { merge: true })
+      .then(() => { S.del = { data: new Set(), pass: new Set() }; save(false); })   // 서버에 반영됨 → 지운 기록 메모는 필요 없음
+      .catch(e => this.error(e))
+      .finally(() => { this.pending = Math.max(0, this.pending - 1); updateSync(); });
   },
   async start() {
     if (this.unsub) this.unsub(); this.unsub = this.ref = null; this.seen = null;
@@ -908,18 +1235,11 @@ const Cloud = {
     this.ready = new Promise(r => { this._ready = r; });
     this.status('wait');
     try {
-      if (!window.firebase) {
-        const b = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
-        await loadScript(b + 'app-compat.js'); await loadScript(b + 'firestore-compat.js');
-      }
+      const ref = await this.init();
       if (g !== this.gen) return;
-      if (!firebase.apps.length) firebase.initializeApp(FIREBASE);
-      const db = firebase.firestore();
-      try { db.settings({ experimentalAutoDetectLongPolling: true, ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
-      this.ref = db.collection('squat_rooms').doc(ROOM);
-      this._ready(this.ref);
+      this.ref = ref; this._ready(ref);
       let first = true;
-      this.unsub = this.ref.onSnapshot(s => {
+      this.unsub = ref.onSnapshot(s => {
         if (s.metadata.hasPendingWrites) return;
         this.status('on');
         const d = s.exists ? s.data() : {}, me = S.me, o = other();
@@ -935,25 +1255,28 @@ const Cloud = {
         if (Array.isArray(d.bets) && !same(d.bets, S.bets)) { S.bets = d.bets; changed = true; }
         if (d.goal && +d.goal !== S.goal) { S.goal = +d.goal; changed = true; }
         // 내 것
-        const md = nums(d['p' + me + 'Data']), mp = nums(d['p' + me + 'Pass']), mr = d['p' + me + 'React'] || {};
         if (first) {
           first = false;
-          if (!d['p' + me + 'Data']) needPush = true;
-          else {
-            // 처음 연결: 이 폰 기록 + 클라우드 기록 합치기 (오프라인 때 찍은 것도 살림)
-            if (!S.data[me].size && d['p' + me]) { S.p[me] = { ...S.p[me], ...d['p' + me] }; changed = true; }
-            const ud = new Set([...md, ...S.data[me]]), up = new Set([...mp, ...S.pass[me]]), ur = { ...mr, ...S.react[me] };
-            if (!sameSet([...S.data[me]], ud) || !sameSet([...S.pass[me]], up) || !same(ur, S.react[me])) changed = true;
-            S.data[me] = ud; S.pass[me] = up; S.react[me] = ur;
-            if (!sameSet(md, ud) || !sameSet(mp, up) || !same(mr, ur)) needPush = true;
-          }
+          const md = nums(d['p' + me + 'Data']), mp = nums(d['p' + me + 'Pass']);
+          // 프로필: 이 폰에 별자리가 정해져 있으면 이 폰 것을, 아니면 서버 것을 씀
+          if (S.p[me].sign < 0 && d['p' + me]) { const p = parseProfile(d['p' + me], S.p[me]); if (!same(p, S.p[me])) { S.p[me] = p; changed = true; } }
+          else if (!same(d['p' + me], S.p[me])) needPush = true;
+          if (typeof d['p' + me + 'Weekly'] === 'boolean') S.weekly = d['p' + me + 'Weekly'];
+          // 기록: 이 폰 기록 + 서버 기록 합치기 (오프라인 때 한 것도 살림). 오프라인 때 지운 것은 빼기
+          const ud = new Set([...md, ...S.data[me]].filter(x => !S.del.data.has(x) || S.data[me].has(x)));
+          const up = new Set([...mp, ...S.pass[me]].filter(x => !S.del.pass.has(x) || S.pass[me].has(x)));
+          if (!sameSet([...S.data[me]], ud) || !sameSet([...S.pass[me]], up)) changed = true;
+          S.data[me] = ud; S.pass[me] = up;
+          if (!d['p' + me + 'Data'] || !sameSet(md, ud) || !sameSet(mp, up)) needPush = true;
+          if (S.del.data.size || S.del.pass.size) needPush = true;
         } else if (d['p' + me + 'Data']) {
           // 내 다른 폰(또는 PC)에서 바꾼 것 받기
           const b2 = JSON.stringify(mine(me));
           applyPerson(me, d);
           if (JSON.stringify(mine(me)) !== b2) changed = true;
         }
-        if (changed) { tidy(); save(false); render(); checkBets(); }
+        if (changed) { tidy(); save(false); }
+        render(); checkEvents();
         if (needPush) this.push();
       }, e => this.error(e));
     } catch (e) { this.error(e); }
@@ -962,11 +1285,11 @@ const Cloud = {
 
 /* ═════════════ 예약 푸시 (설치한 앱에서만) ═════════════
    폰이 토큰을 Firestore에 올려두면, GitHub Actions가 15분마다 확인해서
-   '알림 시각이 지났는데 아직 도장이 없으면' Firebase Cloud Messaging으로 보냄 */
+   '알림 시각이 지났는데 아직 안 했으면' Firebase Cloud Messaging으로 보냄 */
 const Push = {
   installed: () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
   supported: () => 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window,
-  token: () => { try { return localStorage.getItem(PUSH_TOKEN) || ''; } catch (e) { return ''; } },
+  token: () => store.get(PUSH_TOKEN) || '',
   async messaging() {
     await Cloud.ready;
     if (!firebase.messaging) await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
@@ -988,22 +1311,22 @@ const Push = {
       const reg = await navigator.serviceWorker.ready, m = await this.messaging();
       const t = await m.getToken({ serviceWorkerRegistration: reg, ...(VAPID_KEY ? { vapidKey: VAPID_KEY } : {}) });
       if (!t) throw new Error('no token');
-      const old = this.token(), oldOwner = +(localStorage.getItem(PUSH_OWNER) || S.me);
+      const old = this.token(), oldOwner = +(store.get(PUSH_OWNER) || S.me);
       await this.save(S.me, t, null);
       if (old && (old !== t || oldOwner !== S.me)) await this.save(oldOwner, null, old);
-      localStorage.setItem(PUSH_TOKEN, t); localStorage.setItem(PUSH_OWNER, String(S.me));
+      store.set(PUSH_TOKEN, t); store.set(PUSH_OWNER, String(S.me));
       Notify.remind();
-      if (ask) toast(S.remind ? `매일 ${S.remind}에 아직 안 했으면 이 폰으로 알려줄게요 🔔` : '알림을 켰어요. 알림 시각도 정해 주세요');
+      if (ask) toast(S.remind ? `매일 ${S.remind}에 아직 안 했으면 이 폰으로 알려줄게요` : '알림을 켰어요. 알림 시각도 정해 주세요');
     } catch (e) {
       if (ask) toast('알림을 켜지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요');
     }
     renderPush();
   },
   async disable() {
-    const t = this.token(), owner = +(localStorage.getItem(PUSH_OWNER) || S.me);
+    const t = this.token(), owner = +(store.get(PUSH_OWNER) || S.me);
     try { if (t) await this.save(owner, null, t); } catch (e) {}
     try { await (await this.messaging()).deleteToken(); } catch (e) {}
-    localStorage.removeItem(PUSH_TOKEN); localStorage.removeItem(PUSH_OWNER);
+    try { localStorage.removeItem(PUSH_TOKEN); localStorage.removeItem(PUSH_OWNER); } catch (e) {}
     Notify.remind(); renderPush(); toast('이 폰 알림을 껐어요');
   }
 };
@@ -1012,16 +1335,11 @@ function renderPush() {
   if (!st) return;
   const on = !!Push.token(), denied = window.Notification && Notification.permission === 'denied';
   btn.hidden = test.hidden = !Push.installed();
-  if (!Push.installed()) {
-    st.innerHTML = '알림은 <b>홈 화면에 추가한 앱</b>에서만 울려요.<br>아이폰: Safari 공유 버튼 → 홈 화면에 추가<br>안드로이드: Chrome 메뉴(⋮) → 홈 화면에 추가';
-  } else if (denied) {
-    st.textContent = '폰 설정에서 이 앱의 알림이 꺼져 있어요. 설정 > 알림에서 허용한 뒤 다시 눌러 주세요.';
-  } else if (on) {
-    st.textContent = S.remind ? `이 폰으로 매일 ${S.remind}쯤 알려줘요. 그 전에 도장을 찍으면 울리지 않아요. (최대 15분쯤 늦을 수 있어요)` : '알림 시각을 비워 두면 알림을 보내지 않아요.';
-  } else {
-    st.textContent = '이 폰은 아직 알림을 받지 않아요. 앱이 꺼져 있어도 정해진 시각에 알려줘요.';
-  }
-  btn.textContent = on ? '이 폰 알림 끄기' : '이 폰에서 알림 받기';
+  if (!Push.installed()) st.innerHTML = '홈 화면에 추가한 앱에서만 울려요<br>아이폰: Safari 공유 → 홈 화면에 추가<br>안드로이드: Chrome 메뉴(⋮) → 홈 화면에 추가';
+  else if (denied) st.textContent = '폰 설정에서 이 앱의 알림이 꺼져 있어요';
+  else if (on) st.textContent = S.remind ? `매일 ${S.remind}쯤 (최대 15분 늦을 수 있어요)` : '알림 시각을 정해 주세요';
+  else st.textContent = '앱이 꺼져 있어도 정해진 시각에 알려줘요';
+  btn.textContent = on ? '끄기' : '켜기';
   btn.classList.toggle('line', on);
 }
 
@@ -1036,82 +1354,70 @@ function startServices(restart = true) {
 
 /* ═════════════ 이벤트 ═════════════ */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-act],[data-close]');
+  const t = e.target.closest('[data-act],[data-close],[data-story],[data-card],[data-tab],[data-day]');
   if (!t) return;
   if (t.hasAttribute('data-close')) { t.closest('dialog').close(); return; }
+  if (t.dataset.tab) { setTab(t.dataset.tab); return; }
+  if (t.dataset.story) { if ($('doneSheet').open) $('doneSheet').close(); openStory(+t.dataset.story); return; }
+  if (t.dataset.card) { ['storySheet', 'doneSheet'].forEach(k => $(k).open && $(k).close()); openCard(+t.dataset.card); return; }
   const d = +t.dataset.day;
-  ({ done: () => toggleDone(d), pass: () => togglePass(d), react: () => react(d, t.dataset.emoji), poke: () => poke(t.dataset.type) })[t.dataset.act]?.();
+  if (t.dataset.act) { ({ done: () => toggleDone(d), pass: () => togglePass(d) })[t.dataset.act]?.(); return; }
+  if (t.dataset.day && t.closest('#tab-record')) showDay(d);
 });
-$('board').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) showDay(+b.dataset.day); });
-document.querySelectorAll('dialog.sheet').forEach(dl => dl.addEventListener('click', e => { if (e.target === dl && dl.id !== 'whoSheet') dl.close(); }));
-$('whoSheet').addEventListener('cancel', e => e.preventDefault());
+document.querySelectorAll('dialog.sheet').forEach(dl => dl.addEventListener('click', e => { if (e.target === dl && dl.id !== 'profileSheet') dl.close(); }));
 $('daySheet').addEventListener('close', () => { openDay = null; });
-
-$('openSettings').onclick = () => { fillSettings(); $('settingsSheet').showModal(); };
-$('settingsForm').addEventListener('submit', saveSettings);
-$('fRemind').addEventListener('change', () => {
-  S.remind = $('fRemind').value; save(); Notify.remind(); renderPush();
-  toast(S.remind ? `매일 ${S.remind}에 아직 안 했으면 알려줄게요` : '알림을 껐어요');
+$('openSettings').onclick = openSettings;
+$('sync').onclick = () => toast(Cloud.msg || { on: '동기화됨', wait: '연결 중이에요', off: '동기화 꺼짐' }[Cloud.st] || '');
+document.addEventListener('click', e => {
+  if (e.target.id !== 'inviteBtn') return;
+  const url = location.href.split('#')[0], text = '우리 하늘에서 같이 스쿼트하고 별 켜요 ✦';
+  if (navigator.share) navigator.share({ title: '우리 하늘', text, url }).catch(() => {});
+  else navigator.clipboard?.writeText(url).then(() => toast('링크를 복사했어요. 상대에게 보내 주세요'), () => toast(url));
 });
-$('pushBtn').onclick = () => (Push.token() ? Push.disable() : Push.enable(true));
-$('testNotify').onclick = async () => {
-  if (!window.Notification || Notification.permission !== 'granted') return toast('먼저 "이 폰에서 알림 받기"를 눌러 주세요');
-  const r = await navigator.serviceWorker.ready;
-  r.showNotification('⏰ 스쿼트할 시간이에요', { body: `오늘 ${S.goal}개 아직이에요. 도장 꾹 찍으러 가요!`, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'preview' });
-};
-$('exportBtn').onclick = exportBackup;
-$('importInput').addEventListener('change', importBackup);
-$('resetBtn').onclick = resetMine;
-$('sync').onclick = () => toast(Cloud.msg || $('sync').textContent);
 
-$('bets').addEventListener('change', e => {
-  const li = e.target.closest('.bet'); if (!li) return;
+$('tab-record').addEventListener('change', e => {
+  const li = e.target.closest('.gift'); if (!li) return;
   const b = S.bets.find(x => String(x.id) === li.dataset.id); if (!b) return;
   const f = e.target.dataset.f;
-  if (f === 'milestone') { b.milestone = Math.max(1, Math.min(TOTAL, parseInt(e.target.value, 10) || b.milestone)); b.reached = bothDays() >= b.milestone; }
-  if (f === 'reward') b.reward = e.target.value.trim().slice(0, 40) || b.reward;
-  if (f === 'done') { b.done = e.target.checked; if (b.done) confettiSafe({ particleCount: 50, spread: 60 }); }
+  if (f === 'milestone') { b.milestone = Math.max(1, Math.min(TOTAL, parseInt(e.target.value, 10) || b.milestone)); b.reached = litCount() >= b.milestone; }
+  if (f === 'reward') b.reward = e.target.value.trim().slice(0, 40);
+  if (f === 'done') { b.done = e.target.checked; if (b.done) sparkle(); }
   S.bets.sort((a, c) => a.milestone - c.milestone);
-  save(); renderBets();
+  save(); renderRecord();
 });
-$('bets').addEventListener('click', e => {
-  if (e.target.dataset.f !== 'del') return;
-  const id = e.target.closest('.bet').dataset.id;
-  S.bets = S.bets.filter(x => String(x.id) !== id); save(); renderBets();
+$('tab-record').addEventListener('click', e => {
+  if (e.target.dataset.f === 'del') {
+    const id = e.target.closest('.gift').dataset.id;
+    S.bets = S.bets.filter(x => String(x.id) !== id); save(); renderRecord(); return;
+  }
+  if (e.target.id === 'addGift') {
+    const L = litCount(), next = Math.min(TOTAL, Math.max(L + 1, ...S.bets.map(b => b.milestone + 5)));
+    S.bets.push({ id: Date.now(), milestone: next, reward: '', done: false });
+    S.bets.sort((a, c) => a.milestone - c.milestone);
+    save(); renderRecord();
+    const li = document.querySelector(`.gift[data-id="${S.bets.find(b => b.reward === '' && b.milestone === next)?.id}"] .rw`); li?.focus();
+  }
 });
-$('addBet').onclick = () => {
-  const last = S.bets.reduce((m, b) => Math.max(m, b.milestone), 0);
-  S.bets.push({ id: Date.now(), milestone: Math.min(TOTAL, last + 10), reward: '', done: false });
-  save(); renderBets();
-  const inputs = $('bets').querySelectorAll('.rw'); inputs[inputs.length - 1]?.focus();
-};
 
-$('openShare').onclick = async () => {
-  $('shareSheet').showModal(); await drawCard();
-  const can = navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] });
-  $('shareCard').hidden = !can;
-};
-$('saveCard').onclick = () => { const a = document.createElement('a'); a.download = cardName(); a.href = $('shareCanvas').toDataURL('image/png'); a.click(); };
-$('shareCard').onclick = () => $('shareCanvas').toBlob(b => navigator.share({ files: [new File([b], cardName(), { type: 'image/png' })] }).catch(() => {}));
+$('saveCard').onclick = () => { const a = document.createElement('a'); a.download = cardName; a.href = $('cardCanvas').toDataURL('image/png'); a.click(); };
+$('shareCard').onclick = () => $('cardCanvas').toBlob(b => navigator.share({ files: [new File([b], cardName, { type: 'image/png' })] }).catch(() => {}));
 
-// 날짜가 바뀌면(자정을 넘겨 앱을 켜둔 경우) 다시 그리기
-let lastDay = ymd(new Date());
-document.addEventListener('visibilitychange', () => { if (!document.hidden && ymd(new Date()) !== lastDay) { lastDay = ymd(new Date()); render(); } });
-setInterval(() => { if (ymd(new Date()) !== lastDay) { lastDay = ymd(new Date()); render(); } }, 60000);
+// 날짜가 바뀌면(새벽 4시를 넘겨 앱을 켜둔 경우) 다시 그리기
+let lastDay = ymd(shifted());
+const dayCheck = () => { if (ymd(shifted()) !== lastDay) { lastDay = ymd(shifted()); render(); checkEvents(); } };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dayCheck(); });
+setInterval(dayCheck, 60000);
 
 /* ═════════════ 시작 ═════════════ */
-load(); render();
+load(); render(); checkEvents();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
-if (S.meChosen) startServices();
+if (!S.meChosen) openProfile('join');
 else {
-  $('whoPick').innerHTML = [1, 2].map(n => `<button type="button" data-who="${n}" style="${cs(n)}"><span>${esc(S.p[n].avatar)}</span>${esc(S.p[n].name)}</button>`).join('');
-  $('whoPick').onclick = e => {
-    const b = e.target.closest('[data-who]'); if (!b) return;
-    S.me = +b.dataset.who; S.meChosen = true; save(false); $('whoSheet').close(); render(); startServices();
-  };
-  $('whoSheet').showModal();
+  startServices();
+  if (S.p[S.me].sign < 0) openProfile('complete');
+  else if (!store.get('sky_tour_done')) setTimeout(startTour, 500);
 }
-window.app = { S, render, toggleDone, togglePass, react, streak, passLeft, rawDay, today, Cloud };   // 디버깅용
+window.app = { S, render, toggleDone, togglePass, litCount, meteorInfo, rawDay, today, Cloud, openDone, openStory, openCard, startTour, setTab };   // 디버깅용
 })();
 </script>
 </body>
