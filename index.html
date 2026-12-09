@@ -196,18 +196,18 @@ b, strong { font-weight: 700; }
 .dcell .starmark { width: 14px; height: 14px; }
 .dcell .dots i { width: 6px; height: 6px; }
 .gifts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.gift { display: grid; grid-template-columns: auto 1fr auto auto; gap: 4px 8px; align-items: center; padding: 10px 8px 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.gift { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 12px 12px 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
 .gift.reached { border-color: rgba(232, 201, 138, .45); background: rgba(232, 201, 138, .07); }
-.gift .ms { display: flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; }
-.gift .ms input { width: 3em; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: center; font-size: 15px; padding: 4px 0; color: var(--star); }
-.gift .rw { border: 0; background: none; padding: 8px 4px; min-width: 0; border-radius: 8px; font-size: 15px; }
-.gift .rw:focus { background: var(--card2); outline: none; }
-.gift .got { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--muted); white-space: nowrap; padding: 6px 2px; }
+.gift.cur { border-color: rgba(255, 244, 214, .35); }
+.gift .gname b { font: 700 15px/1.3 var(--display); }
+.gift .gname small { margin-left: 8px; font-size: 12px; color: var(--muted2); }
+.gift.reached .gname small { color: var(--gold); }
+.gift.cur .gname small { color: var(--star); }
+.gift .rw { grid-column: 1 / -1; border: 1px solid transparent; background: var(--card2); padding: 10px 12px; min-width: 0; border-radius: 12px; font-size: 15px; }
+.gift .rw:focus { border-color: var(--gold); outline: none; }
+.gift .got { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .gift .got input { width: 18px; height: 18px; accent-color: var(--gold); }
-.gift .del { width: 36px; height: 36px; color: var(--muted2); border-radius: 50%; font-size: 15px; }
-.gift .where { grid-column: 1 / -1; font-size: 12px; color: var(--muted2); margin-top: -2px; }
-.gift.reached .where { color: var(--gold); }
-.add-gift { margin-top: 10px; width: 100%; min-height: 48px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
+.gift .got input:disabled { opacity: .35; }
 
 /* ── 아래에서 올라오는 창 ── */
 dialog.sheet {
@@ -404,12 +404,24 @@ const dateLabel = day => { const d = dateOf(day); return `${d.getMonth() + 1}월
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
 /* ═════════════ 상태 ═════════════ */
-const defaultBets = () => [
-  { id: 1, milestone: offsets[1], reward: '아이스크림 사 주기', done: false },
-  { id: 2, milestone: offsets[4], reward: '마사지 15분', done: false },
-  { id: 3, milestone: offsets[8], reward: '영화 보기', done: false },
-  { id: 4, milestone: TOTAL, reward: '맛집 저녁', done: false }
-];
+// 선물: 별자리마다 하나 (완성하면 받음). bets[i] = { sign: i, reward, done }
+const defaultBets = () => SIGNS.map((_, i) => ({ sign: i, reward: '', done: false }));
+// 예전 형식(별 n번째 = milestone)이면 그 별이 속한 별자리로 옮김. 같은 별자리에 여러 개면 이어 붙임
+function normBets(list) {
+  const out = defaultBets();
+  if (!Array.isArray(list)) return out;
+  const fresh = list.length === 12 && list.every((b, i) => b && b.sign === i);
+  const seen = new Set();
+  list.forEach(b => {
+    if (!b || typeof b !== 'object') return;
+    const i = fresh ? b.sign : locate(Math.max(1, Math.min(TOTAL, +b.milestone || 1)) - 1).sign;
+    const r = String(b.reward || '').trim().slice(0, 40), o = out[i];
+    if (r) o.reward = (o.reward ? `${o.reward} · ${r}` : r).slice(0, 60);
+    o.done = seen.has(i) ? o.done && !!b.done : !!b.done;
+    seen.add(i);
+  });
+  return out;
+}
 const S = {
   start: ymd(shifted()),
   p: { 1: { name: DEFAULT_NAME[1], sign: -1, color: 'pink' }, 2: { name: DEFAULT_NAME[2], sign: -1, color: 'sky' } },
@@ -444,7 +456,7 @@ function applyPerson(n, o) {
 function applyAll(o) {
   applyPerson(1, o); applyPerson(2, o);
   if (o.startDate) S.start = o.startDate;
-  if (Array.isArray(o.bets)) S.bets = o.bets;
+  if (Array.isArray(o.bets)) S.bets = normBets(o.bets);
   if (o.goal) S.goal = Math.max(1, +o.goal || 100);
 }
 function tidy() {
@@ -452,7 +464,7 @@ function tidy() {
     S.data[n] = new Set([...S.data[n]].filter(d => d >= 1));
     S.pass[n] = new Set([...S.pass[n]].filter(d => d >= 1 && !S.data[n].has(d)));
   });
-  S.bets = S.bets.map(b => ({ ...b, milestone: Math.max(1, Math.min(TOTAL, +b.milestone || 1)) }));
+  S.bets = normBets(S.bets);
 }
 function load() {
   try { const o = JSON.parse(store.get(KEY) || 'null'); if (o) applyAll(o); } catch (e) {}
@@ -599,21 +611,8 @@ function togglePass(d) {
   }
   save(); render();
 }
-function checkBets() {
-  const L = litCount(); let hit = false;
-  S.bets.forEach(b => {
-    if (!b.reached && L >= b.milestone) {
-      b.reached = hit = true;
-      // 처음 실행(기준점 전)에는 조용히 표시만: 예전 선물이 한꺼번에 울리지 않게
-      if (b.reward && store.get('sky_done_seen') !== null) Notify.local('선물이 도착했어요', `별 ${b.milestone}개를 켰어요! ${b.reward}`);
-    }
-    if (b.reached && L < b.milestone) { b.reached = false; hit = true; }
-  });
-  if (hit) save();
-}
 // 별자리 완성·유성은 이 폰에서 처음 본 순간 한 번만 알림
 function checkEvents() {
-  checkBets();
   const done = signsDone(), m = meteorInfo().count;
   const sd = store.get('sky_done_seen'), sm = store.get('sky_meteor_seen');
   // 기준점은 서버와 한 번 맞춘 뒤에 잡음 (상대 기록이 오기 전 숫자로 잡으면 옛 별자리를 다시 축하하게 됨). 기준점은 내려가지 않음
@@ -755,15 +754,14 @@ function renderRecord() {
     const b = both(d);
     cells += `<button class="dcell${b ? ' lit' : ''}${d === t ? ' is-today' : ''}" type="button" data-day="${d}" aria-label="${d}일째, ${dateLabel(d)}${b ? ', 별이 켜진 날' : ''}"><span>${d}</span>${b ? starMark() : dayDots(d)}</button>`;
   }
+  const curSign = locate(Math.min(L, TOTAL - 1)).sign;
   const gifts = S.bets.map(b => {
-    const reached = L >= b.milestone, where = locate(b.milestone - 1);
-    const info = reached ? `${SIGNS[where.sign].name} ${where.star + 1}번째 별 · 도착했어요` : `${SIGNS[where.sign].name} ${where.star + 1}번째 별 · 별 ${b.milestone - L}개 남음`;
-    return `<li class="gift${reached ? ' reached' : ''}" data-id="${esc(b.id)}">
-      <label class="ms">별<input type="number" min="1" max="${TOTAL}" value="${esc(b.milestone)}" data-f="milestone" inputmode="numeric" aria-label="몇 번째 별에서 받을지">번째</label>
-      <input class="rw" value="${esc(b.reward)}" data-f="reward" aria-label="선물" placeholder="선물 적기" maxlength="40">
-      <label class="got"><input type="checkbox" data-f="done" ${b.done ? 'checked' : ''}>받음</label>
-      <button class="del" type="button" data-f="del" aria-label="이 선물 지우기">✕</button>
-      <span class="where">${info}</span>
+    const i = b.sign, n = SIGNS[i].stars.length, sl = signLit(i, L), done = sl === n;
+    const st = done ? '완성 ✦ 선물 도착' : i === curSign ? `별 ${n - sl}개 남음` : `별 ${n}개`;
+    return `<li class="gift${done ? ' reached' : i === curSign ? ' cur' : ''}" data-sign="${i}">
+      <div class="gname"><b>${SIGNS[i].name}</b><small>${st}</small></div>
+      <label class="got"><input type="checkbox" data-f="done" ${b.done ? 'checked' : ''} ${done ? '' : 'disabled'}>받음</label>
+      <input class="rw" value="${esc(b.reward)}" data-f="reward" aria-label="${SIGNS[i].name} 완성 선물" placeholder="${done ? '선물 적기' : '완성하면 받을 선물'}" maxlength="40">
     </li>`;
   }).join('');
   $('tab-record').innerHTML = `
@@ -774,8 +772,8 @@ function renderRecord() {
       <p class="hint" style="margin-top:8px">둘이 ${7 - (m.run % 7)}일만 더 이어서 하면 유성이 떨어져요 ☄︎</p></div></div>
     <div class="sec"><h2>두 사람</h2><div class="stats">${stats}</div></div>
     <div class="sec"><h2>지난 날들 <small>누르면 고칠 수 있어요</small></h2><div class="days">${cells || '<p class="hint">아직 시작 전이에요</p>'}</div></div>
-    <div class="sec"><h2>선물 <small>정한 별을 켜면 받아요</small></h2><ul class="gifts" id="gifts">${gifts}</ul>
-      <button class="add-gift" id="addGift" type="button">+ 선물 추가</button></div>
+    <div class="sec"><h2>선물 <small>별자리를 완성하면 받아요</small></h2><ul class="gifts" id="gifts">${gifts}</ul>
+      <p class="hint">비워 둔 별자리는 선물 없이 지나가요. 둘 중 누가 적어도 함께 보여요.</p></div>
     <div class="sec"><button class="btn soft wide" type="button" data-card="-1">우리 하늘 카드 만들기</button></div>`;
 }
 
@@ -829,6 +827,7 @@ function openStory(i) {
     <h2 class="story-title" id="storyTitle">${s.name}</h2>
     <p class="story-range">${range(i)}${fans.length ? ` · ${fans.join(', ')}님의 별자리` : ''}</p>
     <p class="story-body">${esc(s.story)}</p>
+    ${S.bets[i] && S.bets[i].reward ? `<div class="gift-got" style="margin:0 0 4px">완성 선물 · <b>${esc(S.bets[i].reward)}</b>${done ? (S.bets[i].done ? ' (받음)' : ' (도착)') : ''}</div>` : ''}
     <div class="facts"><div><small>가장 밝은 별</small><b>${s.bright}</b></div><div><small>잘 보이는 때</small><b>${s.season}</b></div><div><small>주요 별</small><b>${n}개</b></div></div>
     ${done ? `<button class="btn wide" type="button" data-card="${i}">카드로 저장</button>`
       : `<p class="hint" style="text-align:center">${sl ? `별 ${n - sl}개를 더 켜면 완성돼요` : '아직 차례가 오지 않았어요. 앞의 별자리를 먼저 채워요'}</p>`}`;
@@ -838,14 +837,14 @@ function openStory(i) {
 /* ── 별자리 완성 ── */
 function openDone(i) {
   const s = SIGNS[i], n = s.stars.length, lastDay = starDay(offsets[i] + n - 1) || today();
-  const gifts = S.bets.filter(b => b.milestone > offsets[i] && b.milestone <= offsets[i] + n && b.reward);
+  const gift = S.bets[i] && S.bets[i].reward;
   $('doneSheet').innerHTML = `
     <div class="sheet-head"><div></div><button class="close" type="button" data-close aria-label="닫기">✕</button></div>
     <p class="done-kicker">CONSTELLATION ${i + 1} / 12</p>
     <div class="sky-box" style="margin-top:4px">${skySvg(i, { litN: n, art: true, artDraw: true, k: 1.1 })}</div>
     <h2 class="story-title" id="doneTitle">${s.name} 완성!</h2>
     <p class="story-range">함께 켠 별 ${n}개 · ${lastDay}일째에 완성했어요</p>
-    ${gifts.length ? `<div class="gift-got">${gifts.map(b => `선물 도착 · <b>${esc(b.reward)}</b>`).join('<br>')}</div>` : ''}
+    ${gift ? `<div class="gift-got">선물 도착 · <b>${esc(gift)}</b></div>` : ''}
     <div class="row" style="margin-top:20px">
       <button class="btn line" type="button" data-story="${i}">이야기 보기</button>
       <button class="btn" type="button" data-card="${i}">카드로 저장</button>
@@ -1252,7 +1251,7 @@ const Cloud = {
         if (JSON.stringify(mine(o)) !== before) changed = true;
         // 공용 값
         if (d.startDate && d.startDate !== S.start) { S.start = d.startDate; changed = true; }
-        if (Array.isArray(d.bets) && !same(d.bets, S.bets)) { S.bets = d.bets; changed = true; }
+        if (Array.isArray(d.bets) && !same(normBets(d.bets), S.bets)) { S.bets = normBets(d.bets); changed = true; }
         if (d.goal && +d.goal !== S.goal) { S.goal = +d.goal; changed = true; }
         // 내 것
         if (first) {
@@ -1377,26 +1376,11 @@ document.addEventListener('click', e => {
 
 $('tab-record').addEventListener('change', e => {
   const li = e.target.closest('.gift'); if (!li) return;
-  const b = S.bets.find(x => String(x.id) === li.dataset.id); if (!b) return;
+  const b = S.bets[+li.dataset.sign]; if (!b) return;
   const f = e.target.dataset.f;
-  if (f === 'milestone') { b.milestone = Math.max(1, Math.min(TOTAL, parseInt(e.target.value, 10) || b.milestone)); b.reached = litCount() >= b.milestone; }
   if (f === 'reward') b.reward = e.target.value.trim().slice(0, 40);
   if (f === 'done') { b.done = e.target.checked; if (b.done) sparkle(); }
-  S.bets.sort((a, c) => a.milestone - c.milestone);
   save(); renderRecord();
-});
-$('tab-record').addEventListener('click', e => {
-  if (e.target.dataset.f === 'del') {
-    const id = e.target.closest('.gift').dataset.id;
-    S.bets = S.bets.filter(x => String(x.id) !== id); save(); renderRecord(); return;
-  }
-  if (e.target.id === 'addGift') {
-    const L = litCount(), next = Math.min(TOTAL, Math.max(L + 1, ...S.bets.map(b => b.milestone + 5)));
-    S.bets.push({ id: Date.now(), milestone: next, reward: '', done: false });
-    S.bets.sort((a, c) => a.milestone - c.milestone);
-    save(); renderRecord();
-    const li = document.querySelector(`.gift[data-id="${S.bets.find(b => b.reward === '' && b.milestone === next)?.id}"] .rw`); li?.focus();
-  }
 });
 
 $('saveCard').onclick = () => { const a = document.createElement('a'); a.download = cardName; a.href = $('cardCanvas').toDataURL('image/png'); a.click(); };
